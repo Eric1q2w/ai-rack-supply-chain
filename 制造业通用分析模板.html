@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>制造业通用个股分析模板 · 三步递进框架</title>
+<style>
+  :root{--bg1:#f7f8fa;--bg2:#ffffff;--bg3:#f0f2f6;--text:#111827;--muted:#6b7280;--accent:#1d4ed8;--accent2:#2563eb;--success:#059669;--warn:#d97706;--danger:#dc2626;--border:#e5e7eb;--placeholder:#f3f4f6;--placeholder-text:#9ca3af;--method-bg:#fafbfc;--method-border:#e0e7ff;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;background:var(--bg1);color:var(--text);line-height:1.6;padding:20px;max-width:1200px;margin:0 auto}
+  h1{font-size:22px;margin-bottom:4px}
+  .subtitle{color:var(--muted);font-size:13px;margin-bottom:20px}
+
+  /* 三步大层标题 */
+  .step-title{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:18px 20px;border-radius:10px;margin:28px 0 16px;box-shadow:0 2px 8px rgba(29,78,216,0.15)}
+  .step-title .step-num{font-size:12px;opacity:0.8;margin-bottom:4px}
+  .step-title .step-main{font-size:18px;font-weight:700;margin-bottom:4px}
+  .step-title .step-question{font-size:13px;opacity:0.9;font-weight:400}
+
+  /* 子分组标题 */
+  .sub-group{color:var(--accent);font-size:13px;font-weight:600;margin:20px 0 10px;display:flex;align-items:center;gap:8px;padding-left:4px}
+  .sub-group::before{content:"";width:3px;height:14px;background:var(--accent);border-radius:2px}
+
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+  .card h2{font-size:15px;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card h3{font-size:13px;color:var(--text);margin:14px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+  .card h4{font-size:12px;color:var(--accent);margin:14px 0 8px}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border)}
+  th{color:var(--muted);font-weight:500;background:var(--bg3)}
+  td{color:var(--text)}
+  .highlight{color:var(--accent);font-weight:600}
+  .up{color:var(--success)}
+  .down{color:var(--danger)}
+  .warn{color:var(--warn)}
+  .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;margin-right:4px}
+  .tag-green{background:rgba(5,150,105,0.1);color:var(--success)}
+  .tag-yellow{background:rgba(217,119,6,0.1);color:var(--warn)}
+  .tag-red{background:rgba(220,38,38,0.1);color:var(--danger)}
+  .tag-blue{background:rgba(29,78,216,0.1);color:var(--accent)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .metric-card{background:var(--bg3);border-radius:8px;padding:12px;text-align:center}
+  .metric-card .value{font-size:20px;font-weight:700;color:var(--accent)}
+  .metric-card .label{font-size:11px;color:var(--muted);margin-top:4px}
+  .note{font-size:11px;color:var(--muted);margin-top:8px;padding:8px;background:var(--bg3);border-radius:6px;border-left:3px solid var(--warn)}
+
+  /* 方法论框 */
+  .method-box{background:var(--method-bg);border:1px solid var(--method-border);border-radius:8px;padding:12px;margin:10px 0}
+  .method-section{margin-bottom:10px}
+  .method-section:last-child{margin-bottom:0}
+  .method-section h4{font-size:12px;color:var(--accent);margin:0 0 6px;display:flex;align-items:center;gap:6px}
+  .method-section ul{padding-left:18px;font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+  .method-section p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+
+  /* 占位符区域 */
+  .placeholder-area{background:var(--placeholder);border:2px dashed var(--border);border-radius:8px;padding:20px;margin:12px 0;text-align:center}
+  .placeholder-area .placeholder-text{color:var(--placeholder-text);font-size:13px}
+  .placeholder-area .placeholder-hint{color:var(--muted);font-size:11px;margin-top:6px}
+
+  /* 每步小结 */
+  .step-summary{background:linear-gradient(135deg,rgba(29,78,216,0.05),rgba(37,99,235,0.08));border:1px solid rgba(29,78,216,0.2);border-radius:10px;padding:16px 18px;margin:8px 0 24px}
+  .step-summary h3{color:var(--accent);font-size:14px;margin:0 0 8px;border:none;padding:0;display:flex;align-items:center;gap:8px}
+  .step-summary p{font-size:13px;color:var(--text);line-height:1.8;margin:0}
+  .step-summary strong{color:var(--accent)}
+
+  /* 模板说明 */
+  .template-banner{background:linear-gradient(135deg,#fef3c7,#fffbeb);border:1px solid #f59e0b;border-radius:10px;padding:14px 16px;margin-bottom:20px}
+  .template-banner h3{color:#92400e;font-size:14px;margin:0 0 6px}
+  .template-banner p{color:#92400e;font-size:12px;margin:0;line-height:1.7}
+  .template-banner code{background:#fff;padding:1px 4px;border-radius:3px;font-size:11px}
+</style>
+</head>
+<body>
+
+<h1>🏭 制造业通用个股分析模板</h1>
+<p class="subtitle">三步递进框架（产业趋势→公司壁垒→估值操作）| 适用于电子、半导体、机械设备、汽车零部件等制造业 | 每个模块自带分析方法论</p>
+
+<!-- 模板使用说明 -->
+<div class="template-banner">
+  <h3>📖 模板使用说明</h3>
+  <p>本模板共 <b>17个分析模块</b>，按"产业趋势→公司壁垒→估值操作"三步递进。每个模块包含四部分：<code>分析要点</code>（从哪几个角度切入）、<code>数据来源</code>（数据去哪找）、<code>深度标准</code>（做到什么程度算到位）、<code>结论提示</code>（这个模块要回答什么问题）。<br>灰色虚线框为<b>数据占位区</b>，分析具体公司时替换为实际数据。</p>
+</div>
+
+<!-- ==================== 顶部：核心指标速览 ==================== -->
+<div class="card" style="background:linear-gradient(135deg,#f0f7ff,#f7f8fa);border:1px solid rgba(29,78,216,0.15)">
+  <h2 style="color:var(--accent);font-size:14px;margin-bottom:12px">📊 核心指标速览 · 一眼看懂</h2>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid var(--border)">
+      <div style="font-size:20px;font-weight:700;color:var(--accent)">[当前价]</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">当前价（元）</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:1px">[涨跌幅]</div>
+    </div>
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid var(--border)">
+      <div style="font-size:20px;font-weight:700;color:var(--accent)">[总市值]</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">总市值（亿）</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:1px">[行业排名]</div>
+    </div>
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid var(--border)">
+      <div style="font-size:20px;font-weight:700;color:var(--accent)">[当年PE]</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">[当年]E PE</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:1px">PEG≈[值]</div>
+    </div>
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid var(--border)">
+      <div style="font-size:20px;font-weight:700;color:var(--accent)">[次年PE]</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">[次年]E PE</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:1px">[判断]</div>
+    </div>
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid var(--border)">
+      <div style="font-size:20px;font-weight:700;color:var(--accent)">[ROE]</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">[最近财年]A ROE</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:1px">[判断]</div>
+    </div>
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid var(--border)">
+      <div style="font-size:20px;font-weight:700;color:var(--accent)">[净利润]</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">[最近财年]A 净利润</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:1px">同比[增速]</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 第一步：产业趋势 ==================== -->
+<div class="step-title">
+  <div class="step-num">第一步</div>
+  <div class="step-main">产业趋势</div>
+  <div class="step-question">💡 灵魂问题：为什么这个赛道值得看？先搞清楚大方向，再谈个股</div>
+</div>
+
+<div class="sub-group">需求侧：钱在哪里？谁在买？买什么？</div>
+
+<!-- 1.1 下游客户 -->
+<div class="card">
+  <h2>1.1 下游客户 · 钱从谁的口袋里来？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>按客户重要性/价值量分层（如L1高端客户/L2国产替代/L3传统/L4其他）</li>
+        <li>每层客户的规模、增速、集中度</li>
+        <li>目标公司在各层中的份额和地位</li>
+        <li>客户粘性与转换成本</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>公司年报"前五大客户"、招股书</li>
+        <li>券商研报产业链图谱</li>
+        <li>下游行业第三方数据（IDC/集邦/Gartner等）</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>至少分3层客户结构，每层给出规模数字</li>
+        <li>明确标的公司在各层中的份额和排名</li>
+        <li>判断哪一层是"增量故事"，哪一层是"基本盘"</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：目标公司赚的是哪一层的钱？哪一层是未来3年最大增量？哪一层可能萎缩？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 四层需求框架占位区</div>
+    <div class="placeholder-hint">表格：层级 | 需求来源 | 市场规模与信号 | 公司参与度 | 公司空间</div>
+  </div>
+</div>
+
+<!-- 1.2 市场规模 -->
+<div class="card">
+  <h2>1.2 市场规模 · 天花板有多高？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>TAM（总可及市场）→SAM（可服务市场）→SOM（可获得市场）</li>
+        <li>细分市场规模及增速（按产品/应用/区域拆分）</li>
+        <li>目标公司当前渗透率与理论上限</li>
+        <li>市场规模的驱动因素和制约因素</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>第三方研究机构（Prismark/Citi/IDC/集邦等）</li>
+        <li>券商行业深度报告</li>
+        <li>行业协会统计数据</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>给出至少3年的市场规模预测及增速</li>
+        <li>标注每个数据的明确来源</li>
+        <li>计算目标公司当前渗透率和理论天花板</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：这个市场足够大吗？目标公司还有多少渗透空间？天花板是否可见？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 市场规模与预测占位区</div>
+    <div class="placeholder-hint">关键指标卡片 + 预测表格 + 价值量对比表</div>
+  </div>
+</div>
+
+<!-- 1.3 三大驱动力 -->
+<div class="card">
+  <h2>1.3 三大驱动力 · 需求为什么在爆发？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>识别行业增长的3个核心驱动力（技术升级/政策/需求爆发等）</li>
+        <li>每个驱动力的量化指标和持续时间</li>
+        <li>驱动力之间的叠加或抵消关系</li>
+        <li>哪个驱动力是"主引擎"，哪个是"加速器"</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>行业技术路线图（如半导体工艺节点演进）</li>
+        <li>政策文件和补贴数据</li>
+        <li>下游客户capex计划和出货数据</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>每个驱动力给出具体数字和来源</li>
+        <li>判断驱动力持续时间（短期/中期/长期）</li>
+        <li>分析三个驱动力同时减弱的概率</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：需求爆发是单一因素还是多重共振？哪个驱动力最可持续？风险点在哪？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 三大驱动力分析占位区</div>
+    <div class="placeholder-hint">三张驱动卡片：驱动① | 驱动② | 驱动③ + 共振结论</div>
+  </div>
+</div>
+
+<!-- 1.4 需求刚性 -->
+<div class="card">
+  <h2>1.4 需求刚性 · 这笔钱是"必须花"还是"可以省"？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>五问验证：必须买？capex>30%？非线性增长？政策催化？已定价？</li>
+        <li>替代方案分析（是否有技术替代/材料替代）</li>
+        <li>下游客户预算的弹性与刚性</li>
+        <li>需求的周期性vs成长性判断</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>下游客户财报capex数据</li>
+        <li>技术替代路线研究</li>
+        <li>历史需求周期性复盘</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>5问逐一回答，每问给出"强/中/弱"判断</li>
+        <li>识别至少1个潜在的替代风险</li>
+        <li>对比历史周期，判断当前处于什么阶段</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：这个赛道的需求刚性有多强？5问中有几问是"强刚性"？核心风险是什么？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 需求刚性五问占位区</div>
+    <div class="placeholder-hint">表格：# | 问题 | 结论（强/中/弱） + 刚性总结</div>
+  </div>
+</div>
+
+<div class="sub-group">供给侧：产能在哪里？格局好不好？</div>
+
+<!-- 1.5 全球玩家图谱 -->
+<div class="card">
+  <h2>1.5 全球玩家图谱 · 谁在玩？各有什么牌？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>产业链价值金字塔（从低端到高端的产品分层）</li>
+        <li>全球竞争格局（CR3/CR5集中度）</li>
+        <li>各梯队玩家的技术/产能/客户差异</li>
+        <li>目标公司处于金字塔的哪一层</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>Prismark/行业排名报告</li>
+        <li>各公司年报产能和技术参数</li>
+        <li>券商产业链图谱</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>绘制产业价值金字塔（至少5层）</li>
+        <li>标注各层代表公司、单价、毛利率</li>
+        <li>高亮目标公司的主战场</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：目标公司在产业金字塔中的位置？往上升级的空间有多大？竞争格局是垄断/寡头/分散？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 全球玩家图谱占位区</div>
+    <div class="placeholder-hint">价值金字塔图 + 竞争格局表格 + 梯队对比</div>
+  </div>
+</div>
+
+<!-- 1.6 竞争格局评估 -->
+<div class="card">
+  <h2>1.6 竞争格局评估 · 目标公司能抢到多少蛋糕？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>竞争维度分析：顶层拼技术/中间拼周期/底层拼成本</li>
+        <li>目标公司vs主要对手：技术/产能/客户/成本的逐项对比</li>
+        <li>行业产能利用率与扩产周期</li>
+        <li>价格战风险与差异化程度</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>各公司年报技术指标和产能数据</li>
+        <li>券商竞争格局对比报告</li>
+        <li>行业开工率和价格数据</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>至少3个维度的量化对比（技术/产能/客户）</li>
+        <li>给出市占率数据和变化趋势</li>
+        <li>判断行业处于"扩产抢份额"还是"产能出清"阶段</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：目标公司的竞争优势是什么？能否持续扩大份额？最大威胁来自谁？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 竞争格局评估占位区</div>
+    <div class="placeholder-hint">竞争维度表格 + 对手对比 + 市占率趋势</div>
+  </div>
+</div>
+
+<!-- 1.7 上游供应链 -->
+<div class="card">
+  <h2>1.7 上游供应链 · 谁在卡脖子？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>按工艺流程拆分核心环节（如CCL→钻孔→蚀刻→阻焊→表面处理）</li>
+        <li>每个环节再细分设备+材料</li>
+        <li>各环节国产化率、供应商集中度</li>
+        <li>瓶颈环节识别（价格高/供应紧/替代难）</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>公司年报成本结构/BOM拆解</li>
+        <li>上游供应商招股书/年报</li>
+        <li>券商产业链BOM成本拆解报告</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>按工艺流程拆分，不是按材料大类</li>
+        <li>每个环节标注主要供应商和国产化率</li>
+        <li>识别至少2个潜在的供应链风险点</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：上游供应链的自主可控程度如何？哪些环节存在卡脖子风险？对成本的影响有多大？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 上游供应链占位区</div>
+    <div class="placeholder-hint">工艺流程图 + 各环节设备/材料表格 + 瓶颈识别</div>
+  </div>
+</div>
+
+<!-- 1.8 技术路线演进与风险 -->
+<div class="card">
+  <h2>1.8 技术路线演进与风险 · 赛道会不会被颠覆？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>代际演进路线（当前→下一代→再下一代）</li>
+        <li>关键参数变化趋势（如层数/线宽/速率/功耗）</li>
+        <li>替代技术风险评估（如硅光替代InP、玻璃基板替代有机基板）</li>
+        <li>目标公司的技术储备和研发投入</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>公司年报研发费用和技术路线</li>
+        <li>行业技术路线图（如IRDS/ITRS）</li>
+        <li>学术会议论文和专利分析</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>列出至少2代技术演进路线和关键参数</li>
+        <li>识别至少1个潜在的颠覆性替代技术</li>
+        <li>评估目标公司技术储备是否跟上行业节奏</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：行业技术迭代的速度和风险如何？目标公司是否会被技术变革甩下？颠覆性替代的概率和时间表？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 技术路线演进占位区</div>
+    <div class="placeholder-hint">代际演进表格 + 替代技术风险评估 + 公司技术储备对比</div>
+  </div>
+</div>
+
+<!-- 第一步小结 -->
+<div class="step-summary">
+  <h3>📌 第一步小结：产业趋势判断</h3>
+  <p><b>赛道结论：</b>[待填写：这个赛道是否值得投资？需求刚性、市场空间、竞争格局、技术风险的整体判断]</p>
+</div>
+
+<!-- ==================== 第二步：公司壁垒 ==================== -->
+<div class="step-title">
+  <div class="step-num">第二步</div>
+  <div class="step-main">公司壁垒</div>
+  <div class="step-question">💡 灵魂问题：为什么这家公司能吃到最大份额？护城河够不够宽？</div>
+</div>
+
+<!-- 2.1 公司的家底 -->
+<div class="card">
+  <h2>2.1 公司的家底 · 基本盘稳不稳？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>公司历史沿革与股权结构（实控人/国资/外资）</li>
+        <li>主营业务构成（按产品/应用/区域拆分）</li>
+        <li>产能布局（基地分布、产能利用率、扩产计划）</li>
+        <li>核心财务指标速览（营收/利润/毛利率/ROE近3-5年趋势）</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>公司年报"公司简介"和"经营情况讨论与分析"</li>
+        <li>招股书和定增说明书</li>
+        <li>券商首次覆盖报告</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>收入结构拆分到三级分类（产品→应用→客户）</li>
+        <li>产能利用率数据（最好有季度数据）</li>
+        <li>近5年核心指标趋势图</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：公司的基本盘是什么？收入结构是否健康？产能是否饱满？有没有盲目扩张？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 公司家底占位区</div>
+    <div class="placeholder-hint">公司名片 + 收入结构饼图 + 产能布局表格 + 5年财务趋势</div>
+  </div>
+</div>
+
+<!-- 2.2 公司的壁垒 -->
+<div class="card">
+  <h2>2.2 公司的壁垒 · 护城河在哪？有多宽？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>技术壁垒：专利数量、研发投入占比、技术代差</li>
+        <li>客户壁垒：认证周期、客户粘性、转换成本</li>
+        <li>规模壁垒：产能规模、良率、成本曲线</li>
+        <li>资源壁垒：矿权/特许经营权/牌照/渠道</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>公司年报研发费用和专利数据</li>
+        <li>客户认证信息和供应关系</li>
+        <li>行业成本曲线和良率对比</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>至少分析3个维度的壁垒（技术/客户/规模/资源）</li>
+        <li>每个壁垒给出量化指标和同行对比</li>
+        <li>判断壁垒的可持续性（3年/5年/10年）</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：公司的核心壁垒是什么？这个壁垒能否持续？竞争对手要多久才能追上？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 公司壁垒占位区</div>
+    <div class="placeholder-hint">壁垒四维度表格 + 同行对比 + 壁垒可持续性评估</div>
+  </div>
+</div>
+
+<!-- 2.3 公司的业绩 -->
+<div class="card">
+  <h2>2.3 公司的业绩 · 增速差说真话</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>营收增速 vs 利润增速的"增速差"（判断议价能力）</li>
+        <li>毛利率趋势（近6个季度或3年）</li>
+        <li>费用率变化（销售/管理/研发费用率）</li>
+        <li>现金流质量（经营现金流/净利润比值）</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>公司年报/季报财务数据</li>
+        <li>Wind/东方财富财务指标</li>
+        <li>券商业绩点评报告</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>至少6个季度的营收/利润/毛利率趋势</li>
+        <li>增速差分析：营收增但利润不增=议价能力弱</li>
+        <li>现金流分析：经营现金流/净利润>1为健康</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：公司业绩的真实质量如何？增速差是否暴露议价能力问题？现金流是否匹配利润？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 业绩分析占位区</div>
+    <div class="placeholder-hint">增速差分析表 + 毛利率趋势图 + 现金流质量评估</div>
+  </div>
+</div>
+
+<!-- 2.4 同行对比 -->
+<div class="card">
+  <h2>2.4 同行对比 · 公司排第几？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>选取3-5家可比公司（直接竞争对手）</li>
+        <li>多维度对比：规模/增速/盈利/效率/估值</li>
+        <li>差异化定位：公司vs对手的"独特之处"</li>
+        <li>竞争动态：谁在开疆拓土？谁在收缩防守？</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>各公司年报财务数据</li>
+        <li>券商行业对比报告</li>
+        <li>Wind/东方财富同行对比功能</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>至少5个维度的量化对比表格</li>
+        <li>每个维度标注数据来源和计算方式</li>
+        <li>明确公司的相对优势和劣势</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：公司在同行中排第几？是全面领先还是局部优势？最大的差异化是什么？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 同行对比占位区</div>
+    <div class="placeholder-hint">同行对比表格（5+维度） + 雷达图 + 差异化定位</div>
+  </div>
+</div>
+
+<!-- 2.5 生意本质 -->
+<div class="card">
+  <h2>2.5 生意本质 · 段永平视角</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>商业模式：卖什么？怎么卖？怎么赚钱？</li>
+        <li>竞争优势：差异化（定价权）vs 成本领先</li>
+        <li>产业链利润分配：上下游谁占主导？</li>
+        <li>现金流特征：先款后货还是先货后款？资本密集度？</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>公司年报商业模式描述</li>
+        <li>产业链利润分配数据</li>
+        <li>现金流和资本支出数据</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>用一句话概括商业模式</li>
+        <li>判断是"好生意"还是"苦生意"</li>
+        <li>分析产业链利润分配是否公平</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：这是一门什么样的生意？有没有定价权？资本回报率是否合理？值得长期持有吗？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 生意本质占位区</div>
+    <div class="placeholder-hint">商业模式一句话 + 产业链利润分配 + 现金流特征 + 段永平式判断</div>
+  </div>
+</div>
+
+<!-- 2.6 综合评估 -->
+<div class="card">
+  <h2>2.6 综合评估 · 四要素·三看·证伪</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li><b>四要素评分：</b>壁垒（强/中/弱）/ 国产化率（高/中/低）/ 订单可见度 / 增长空间</li>
+        <li><b>三看趋势：</b>现金流趋势 / 毛利率趋势 / PE历史分位（至少6个季度）</li>
+        <li><b>证伪信号清单：</b>列出可能推翻投资逻辑的3-5个信号</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>公司财务数据（四要素和三看）</li>
+        <li>行业数据和政策变化（证伪信号）</li>
+        <li>历史估值数据（PE分位）</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>四要素逐项评分并给出理由</li>
+        <li>三看趋势至少覆盖6个季度</li>
+        <li>证伪信号必须具体可观测（非模糊描述）</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：公司的综合得分如何？哪些方面最强？哪些方面最脆弱？什么信号出现需要重新审视？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 综合评估占位区</div>
+    <div class="placeholder-hint">四要素评分表 + 三看趋势表 + 证伪信号清单</div>
+  </div>
+</div>
+
+<!-- 第二步小结 -->
+<div class="step-summary">
+  <h3>📌 第二步小结：公司壁垒判断</h3>
+  <p><b>公司结论：</b>[待填写：这家公司有没有护城河？业绩质量如何？在同行中什么位置？生意本质好不好？]</p>
+</div>
+
+<!-- ==================== 第三步：估值与操作 ==================== -->
+<div class="step-title">
+  <div class="step-num">第三步</div>
+  <div class="step-main">估值与操作</div>
+  <div class="step-question">💡 灵魂问题：当前价格值不值得买？怎么买？什么时候卖？</div>
+</div>
+
+<!-- 3.1 机构预期 -->
+<div class="card">
+  <h2>3.1 机构预期 · 市场在博弈什么？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>机构盈利预测分布（至少5家券商的营收/利润预测）</li>
+        <li>预测分歧度（最高vs最低预测差异）</li>
+        <li>机构目标价区间与当前价的偏离</li>
+        <li>近期研报评级变化（上调/下调/首次覆盖）</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>Wind/东方财富盈利预测汇总</li>
+        <li>券商研报（近3个月）</li>
+        <li>机构调研记录</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>至少汇总5家机构的预测数据</li>
+        <li>计算预测分歧度（标准差/均值）</li>
+        <li>标注数据日期和机构名称</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：机构的一致预期是什么？分歧大不大？当前价格是否已经反映了乐观预期？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 机构预期占位区</div>
+    <div class="placeholder-hint">机构预测汇总表 + 目标价区间 + 评级变化跟踪</div>
+  </div>
+</div>
+
+<!-- 3.2 资金动向 -->
+<div class="card">
+  <h2>3.2 资金动向 · 聪明钱在做什么？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>近5日/20日资金流向（主力净流入/主力净比）</li>
+        <li>北向资金/南向资金持仓变化（如有）</li>
+        <li>融资融券余额变化</li>
+        <li>大宗交易和龙虎榜数据（如有异常）</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>东方财富/同花顺资金流向</li>
+        <li>港交所北向持股数据</li>
+        <li>交易所融资融券数据</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>至少5个交易日的资金流向数据</li>
+        <li>主力资金方向与股价走势的背离分析</li>
+        <li>标注数据日期和来源</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：短期资金流向是什么信号？聪明钱在进还是出？有没有异常交易需要警惕？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 资金动向占位区</div>
+    <div class="placeholder-hint">5日资金流向表 + 主力净流入趋势 + 异常交易提示</div>
+  </div>
+</div>
+
+<!-- 3.3 投资结论 -->
+<div class="card">
+  <h2>3.3 投资结论 · 买不买？什么价格买？</h2>
+  <div class="method-box">
+    <div class="method-section">
+      <h4>🔍 分析要点</h4>
+      <ul>
+        <li>估值锚定：2026E/2027E PE + PEG + 机构目标价</li>
+        <li>价格区间划分：泡沫区/合理偏高/黄金买入区/安全区</li>
+        <li>β/α分解：多少收益来自行业β，多少来自公司α</li>
+        <li>操作建议：买入区间/止损线/仓位建议/持有周期</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>📊 数据来源</h4>
+      <ul>
+        <li>机构盈利预测和估值模型</li>
+        <li>历史PE/PB分位数据</li>
+        <li>同行业可比公司估值</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>🎯 深度标准</h4>
+      <ul>
+        <li>给出明确的估值区间（上限/下限/当前位置）</li>
+        <li>价格锚点可视化（价格带或估值区间图）</li>
+        <li>明确可操作的建议（非模糊表述）</li>
+      </ul>
+    </div>
+    <div class="method-section">
+      <h4>💡 结论提示</h4>
+      <p>回答：当前价格处于什么位置？安全边际够不够？什么价格可以重仓？什么信号必须卖出？</p>
+    </div>
+  </div>
+  <div class="placeholder-area">
+    <div class="placeholder-text">📝 投资结论占位区</div>
+    <div class="placeholder-hint">估值锚定表 + 价格区间图 + β/α分解 + 操作建议</div>
+  </div>
+</div>
+
+<!-- 第三步小结 -->
+<div class="step-summary">
+  <h3>📌 第三步小结：估值与操作判断</h3>
+  <p><b>操作结论：</b>[待填写：当前价格是否合理？买入区间是多少？止损线设在哪？预期持有周期和收益率？]</p>
+</div>
+
+<!-- 全局总结 -->
+<div class="card" style="background:linear-gradient(135deg,#f0f7ff,#f7f8fa);border:1px solid rgba(29,78,216,0.15);margin-top:24px">
+  <h2 style="color:var(--accent);font-size:16px">🎯 全局投资结论</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px">
+    <div style="background:#fff;border-radius:8px;padding:12px;border:1px solid var(--border)">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">第一步：产业趋势</div>
+      <div style="font-size:14px;font-weight:600;color:var(--accent)">[待填写]</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">赛道评分：_/10</div>
+    </div>
+    <div style="background:#fff;border-radius:8px;padding:12px;border:1px solid var(--border)">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">第二步：公司壁垒</div>
+      <div style="font-size:14px;font-weight:600;color:var(--accent)">[待填写]</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">公司评分：_/10</div>
+    </div>
+    <div style="background:#fff;border-radius:8px;padding:12px;border:1px solid var(--border)">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">第三步：估值操作</div>
+      <div style="font-size:14px;font-weight:600;color:var(--accent)">[待填写]</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">估值评分：_/10</div>
+    </div>
+  </div>
+  <div style="margin-top:12px;padding:12px;background:#fff;border-radius:8px;border:1px solid var(--border)">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">💡 一句话投资逻辑</div>
+    <div style="font-size:14px;color:var(--text);font-weight:500">[待填写：用一句话概括"为什么买这家公司"]</div>
+  </div>
+  <div style="margin-top:12px;padding:12px;background:#fff;border-radius:8px;border:1px solid var(--border)">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">⚠️ 核心风险与证伪信号</div>
+    <div style="font-size:13px;color:var(--text)">[待填写：列出3-5个可能推翻投资逻辑的核心风险]</div>
+  </div>
+</div>
+
+</body>
+</html>

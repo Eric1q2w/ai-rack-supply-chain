@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个股看板模板 · AI机柜产业链</title>
+<style>
+  :root{--bg1:#0d1117;--bg2:#161b22;--bg3:#21262d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--accent2:#4a90e2;--success:#3fb950;--warn:#d29922;--danger:#f85149;--border:#30363d;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;background:var(--bg1);color:var(--text);line-height:1.6;padding:20px;max-width:1200px;margin:0 auto}
+  h1{font-size:22px;margin-bottom:4px}
+  .subtitle{color:var(--muted);font-size:13px;margin-bottom:20px}
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+  .card h2{font-size:15px;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card h3{font-size:13px;color:var(--text);margin:12px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border)}
+  th{color:var(--muted);font-weight:500;background:var(--bg3)}
+  td{color:var(--text)}
+  .highlight{color:var(--accent);font-weight:600}
+  .up{color:var(--success)}
+  .down{color:var(--danger)}
+  .warn{color:var(--warn)}
+  .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;margin-right:4px}
+  .tag-green{background:rgba(63,185,80,0.15);color:var(--success)}
+  .tag-yellow{background:rgba(210,153,34,0.15);color:var(--warn)}
+  .tag-red{background:rgba(248,81,73,0.15);color:var(--danger)}
+  .tag-blue{background:rgba(88,166,255,0.15);color:var(--accent)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .metric-card{background:var(--bg3);border-radius:8px;padding:12px;text-align:center}
+  .metric-card .value{font-size:20px;font-weight:700;color:var(--accent)}
+  .metric-card .label{font-size:11px;color:var(--muted);margin-top:4px}
+  .process-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0;font-size:12px}
+  .process-step{background:var(--bg3);padding:8px 12px;border-radius:6px;border:1px solid var(--border);flex:1;min-width:100px;text-align:center}
+  .process-arrow{color:var(--muted);font-size:14px}
+  .note{font-size:11px;color:var(--muted);margin-top:8px;padding:8px;background:var(--bg3);border-radius:6px;border-left:3px solid var(--warn)}
+  .score-box{display:flex;gap:16px;margin-top:12px}
+  .score-item{flex:1;text-align:center;background:var(--bg3);padding:12px;border-radius:8px}
+  .score-item .score{font-size:28px;font-weight:700;color:var(--accent)}
+  .score-item .desc{font-size:11px;color:var(--muted);margin-top:4px}
+  input,textarea{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:12px;margin:4px 0}
+  textarea{min-height:60px;resize:vertical}
+  .editable::before{content:"✏️ ";color:var(--warn);font-size:10px}
+</style>
+</head>
+<body>
+
+<h1>📋 个股看板模板</h1>
+<p class="subtitle">AI机柜产业链 · 六维分析框架 | 复制此文件，逐个公司填充</p>
+
+<!-- ==================== ① 公司名片 ==================== -->
+<div class="card">
+  <h2>① 公司名片</h2>
+  <div class="grid3">
+    <div class="metric-card">
+      <div class="value" style="font-size:16px">【公司简称】</div>
+      <div class="label">股票代码 / 交易所</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">--</div>
+      <div class="label">总市值（亿元）</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">--</div>
+      <div class="label">当前股价 / 52周高低</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:120px">项目</th><th>内容（填写）</th></tr>
+    <tr><td>主营业务</td><td class="editable">【填写】公司核心产品/服务是什么？</td></tr>
+    <tr><td>收入结构</td><td class="editable">【填写】各业务板块营收占比（如：光模块80%、光芯片15%、其他5%）</td></tr>
+    <tr><td>客户结构</td><td class="editable">【填写】前五大客户及占比（如：NVIDIA 35%、Google 20%、Microsoft 15%...）</td></tr>
+    <tr><td>实控人/管理层</td><td class="editable">【填写】创始人背景、管理团队稳定性、股权结构</td></tr>
+    <tr><td>生产基地</td><td class="editable">【填写】国内/海外产能分布，扩产计划</td></tr>
+  </table>
+</div>
+
+<!-- ==================== ② 产业链定位 ==================== -->
+<div class="card">
+  <h2>② 产业链定位</h2>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:10px">在AI机柜产业地图中的位置：从BOM层级→系统→子系统→原材料，逐级定位</p>
+  <div class="process-flow">
+    <span class="process-step">BOM层级<br/><small style="color:var(--muted)">如：互联系统 ~5%</small></span>
+    <span class="process-arrow">→</span>
+    <span class="process-step">子系统<br/><small style="color:var(--muted)">如：光模块 4.1</small></span>
+    <span class="process-arrow">→</span>
+    <span class="process-step">环节<br/><small style="color:var(--muted)">如：光芯片（InP激光器）</small></span>
+    <span class="process-arrow">→</span>
+    <span class="process-step">公司角色<br/><small style="color:var(--muted)">如：国内InP芯片龙头</small></span>
+  </div>
+  <table>
+    <tr><th style="width:120px">定位维度</th><th>内容（填写）</th></tr>
+    <tr><td>所属系统</td><td class="editable">【填写】计算/内存/存储/互联/供电/散热/结构</td></tr>
+    <tr><td>所属子系统</td><td class="editable">【填写】如：4.1 光模块 / 1.5 基板制造 / 7.1 PCB制造</td></tr>
+    <tr><td>产业链环节</td><td class="editable">【填写】如：InP光芯片 / ABF载板 / 高频CCL</td></tr>
+    <tr><td>上下游关系</td><td class="editable">【填写】上游是谁（原材料/设备供应商），下游是谁（模组厂/终端客户）</td></tr>
+    <tr><td>国产替代阶段</td><td><span class="tag tag-red">概念期</span><span class="tag tag-yellow">验证期</span><span class="tag tag-green">放量期</span><span class="tag tag-blue">成熟期</span> 【勾选】</td></tr>
+  </table>
+</div>
+
+<!-- ==================== ③ 需求侧分析 ==================== -->
+<div class="card">
+  <h2>③ 需求侧分析：赛道有多宽？增速有多快？</h2>
+  <div class="grid3">
+    <div class="metric-card">
+      <div class="value">--</div>
+      <div class="label">全球TAM（亿美元）</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">--</div>
+      <div class="label">中国SAM（亿美元）</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">--</div>
+      <div class="label">公司可触达SOM（亿美元）</div>
+    </div>
+  </div>
+  <h3>需求驱动力拆解</h3>
+  <table>
+    <tr><th style="width:100px">维度</th><th>当前数据</th><th>2027E</th><th>2029E</th><th>数据来源</th></tr>
+    <tr><td>下游总需求</td><td class="editable">【填写】</td><td class="editable">【填写】</td><td class="editable">【填写】</td><td class="editable">【如：LightCounting/IDC】</td></tr>
+    <tr><td>公司市占率</td><td class="editable">【填写】</td><td class="editable">【填写】</td><td class="editable">【填写】</td><td class="editable">【公司年报/券商研报】</td></tr>
+    <tr><td>ASP趋势</td><td class="editable">【填写】</td><td class="editable">【填写】</td><td class="editable">【填写】</td><td class="editable">【价格走势】</td></tr>
+    <tr><td>量价关系</td><td class="editable" colspan="4">【填写】需求增长是量驱动还是价驱动？是否存在价格下行压力？</td></tr>
+  </table>
+  <h3>需求刚性验证（五问）</h3>
+  <table>
+    <tr><th style="width:40px">#</th><th>问题</th><th>结论（填写）</th></tr>
+    <tr><td>1</td><td>这个需求是"必须买"还是"可以买"？</td><td class="editable">【如：GPU必须配光模块，刚需】</td></tr>
+    <tr><td>2</td><td>下游客户capex增速是否>30%？</td><td class="editable">【如：NVIDIA capex +60%，Google +45%】</td></tr>
+    <tr><td>3</td><td>需求增长是线性还是非线性？</td><td class="editable">【如：GPU²平方级增长，非线性】</td></tr>
+    <tr><td>4</td><td>是否存在政策/地缘政治催化？</td><td class="editable">【如：美国出口管制加速国产替代】</td></tr>
+    <tr><td>5</td><td>需求有没有被提前定价？</td><td class="editable">【如：玻璃基板2030年故事已被2026年定价】</td></tr>
+  </table>
+</div>
+
+<!-- ==================== ④ 供给侧分析：竞争格局全家福 ==================== -->
+<div class="card">
+  <h2>④ 供给侧分析：谁在玩？格局好不好？</h2>
+  <h3>产业链该环节全家福</h3>
+  <table>
+    <tr><th>公司</th><th>国家</th><th>市占率</th><th>技术路线</th><th>核心客户</th><th>扩产计划</th></tr>
+    <tr><td class="editable">【龙头1】</td><td class="editable">美国</td><td class="editable">35%</td><td class="editable">InP EML</td><td class="editable">NVIDIA/Google</td><td class="editable">2027年产能翻倍</td></tr>
+    <tr><td class="editable">【龙头2】</td><td class="editable">日本</td><td class="editable">25%</td><td class="editable">InP DFB</td><td class="editable">Coherent/Lumentum</td><td class="editable">无明确扩产</td></tr>
+    <tr><td class="editable">【国产1】</td><td class="editable">中国</td><td class="editable">8%</td><td class="editable">InP EML</td><td class="editable">中际旭创/光迅</td><td class="editable">2026年新建产线</td></tr>
+    <tr><td class="editable">【国产2】</td><td class="editable">中国</td><td class="editable">3%</td><td class="editable">硅光</td><td class="editable">华为/中兴</td><td class="editable">小批量验证</td></tr>
+  </table>
+  <h3>竞争格局评估</h3>
+  <div class="grid2">
+    <div class="metric-card">
+      <div class="value">--</div>
+      <div class="label">CR3（前三名集中度）</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">--</div>
+      <div class="label">行业平均毛利率</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:120px">评估维度</th><th>内容（填写）</th></tr>
+    <tr><td>竞争格局</td><td class="editable">【如：寡头垄断 CR3~65% / 分散竞争 CR5<30% / 双寡头】</td></tr>
+    <tr><td>进入壁垒</td><td class="editable">【如：技术壁垒（专利/工艺know-how）/ 资金壁垒（产线投资10亿+）/ 客户认证壁垒（2-3年）】</td></tr>
+    <tr><td>替代品威胁</td><td class="editable">【如：硅光对InP的替代威胁（渗透率上限50-60%）/ 玻璃基板对ABF的替代】</td></tr>
+    <tr><td>供应商议价权</td><td class="editable">【如：上游InP衬底被住友电工垄断，议价权极强】</td></tr>
+    <tr><td>客户议价权</td><td class="editable">【如：NVIDIA/Google集中度高，客户议价权强，压价压力大】</td></tr>
+  </table>
+</div>
+
+<!-- ==================== ⑤ 个股深度画像 ==================== -->
+<div class="card">
+  <h2>⑤ 个股深度画像：壁垒 · 业绩 · 预期 · 风险</h2>
+  <div class="grid3">
+    <div class="metric-card">
+      <div class="value">--%</div>
+      <div class="label">毛利率（最新季度）</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">--%</div>
+      <div class="label">净利率</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">--%</div>
+      <div class="label">ROE（TTM）</div>
+    </div>
+  </div>
+  <h3>核心壁垒（护城河）</h3>
+  <table>
+    <tr><th style="width:100px">壁垒类型</th><th>描述（填写）</th><th>强度评分<br/>(1-5星)</th></tr>
+    <tr><td>技术壁垒</td><td class="editable">【如：拥有200+项光芯片专利，25G/50G EML量产，100G在研】</td><td class="editable">★★★★☆</td></tr>
+    <tr><td>客户壁垒</td><td class="editable">【如：进入NVIDIA供应链需2年认证，已稳定供货3年】</td><td class="editable">★★★★☆</td></tr>
+    <tr><td>规模壁垒</td><td class="editable">【如：国内唯一拥有InP产线的上市公司，月产能X万片】</td><td class="editable">★★★☆☆</td></tr>
+    <tr><td>成本壁垒</td><td class="editable">【如：自研设备降低 capex 30%，良率比同行高5pct】</td><td class="editable">★★★☆☆</td></tr>
+  </table>
+  <h3>业绩与预期</h3>
+  <table>
+    <tr><th style="width:100px">维度</th><th>2024A</th><th>2025A/E</th><th>2026E</th><th>2027E</th></tr>
+    <tr><td>营收（亿）</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td></tr>
+    <tr><td>净利润（亿）</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td></tr>
+    <tr><td>增速</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td></tr>
+    <tr><td>PE</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td></tr>
+  </table>
+  <h3>催化剂 vs 风险</h3>
+  <div class="grid2">
+    <div>
+      <h4 style="color:var(--success);font-size:13px;margin-bottom:8px">🟢 催化剂</h4>
+      <ul style="font-size:12px;color:var(--muted);padding-left:16px">
+        <li class="editable">【如：NVIDIA下一代GPU采用公司光芯片】</li>
+        <li class="editable">【如：国产替代政策加速，进入中芯国际供应链】</li>
+        <li class="editable">【如：产能释放，2026Q3毛利率拐点确认】</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color:var(--danger);font-size:13px;margin-bottom:8px">🔴 风险</h4>
+      <ul style="font-size:12px;color:var(--muted);padding-left:16px">
+        <li class="editable">【如：硅光技术路线突破，InP需求被挤压】</li>
+        <li class="editable">【如：客户集中度高，NVIDIA砍单影响大】</li>
+        <li class="editable">【如：原材料InP衬板涨价，毛利率承压】</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ⑥ 同行对比矩阵 ==================== -->
+<div class="card">
+  <h2>⑥ 同行对比矩阵：谁在同类中更优？</h2>
+  <table>
+    <tr><th>指标</th><th>【本公司】</th><th>【竞品A】</th><th>【竞品B】</th><th>【海外龙头】</th><th>判断</th></tr>
+    <tr><td>市值（亿）</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">规模差距/溢价</td></tr>
+    <tr><td>2025E营收增速</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">增长弹性</td></tr>
+    <tr><td>毛利率</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">产品溢价能力</td></tr>
+    <tr><td>净利率</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">费用控制</td></tr>
+    <tr><td>ROE</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">资本效率</td></tr>
+    <tr><td>2026E PE</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">估值性价比</td></tr>
+    <tr><td>PEG</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">成长性价比</td></tr>
+    <tr><td>研发投入占比</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">技术投入力度</td></tr>
+    <tr><td>客户质量</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">--</td><td class="editable">NVIDIA>华为>中兴</td></tr>
+  </table>
+  <p class="note">对比原则：同环节比毛利率（产品壁垒），同增速比估值（性价比），同估值比增速（成长性）。避免拿光模块和PCB比估值，赛道不同估值锚不同。</p>
+</div>
+
+<!-- ==================== ⑦ 投资结论 ==================== -->
+<div class="card">
+  <h2>⑦ 投资结论</h2>
+  <div class="score-box">
+    <div class="score-item">
+      <div class="score">--</div>
+      <div class="desc">综合评分<br/>（1-10分）</div>
+    </div>
+    <div class="score-item">
+      <div class="score" style="color:var(--success)">--</div>
+      <div class="desc">买入评级<br/>（强推/推荐/中性/回避）</div>
+    </div>
+    <div class="score-item">
+      <div class="score" style="color:var(--warn)">--%</div>
+      <div class="desc">建议仓位<br/>（重仓/中仓/轻仓/观察）</div>
+    </div>
+  </div>
+  <table style="margin-top:16px">
+    <tr><th style="width:100px">项目</th><th>结论（填写）</th></tr>
+    <tr><td>核心逻辑</td><td class="editable">【一句话总结：为什么买这家公司？如：InP产能缺口30-40%，公司是国内唯一量产25G EML的标的，享受量价齐升】</td></tr>
+    <tr><td>买点</td><td class="editable">【如：PE回调至30x以下 / 毛利率拐点确认 / 大客户订单公告】</td></tr>
+    <tr><td>卖点</td><td class="editable">【如：硅光渗透率突破60% / 客户砍单 / PE>60x且增速放缓】</td></tr>
+    <tr><td>跟踪指标</td><td class="editable">【如：季度毛利率变化 / NVIDIA capex指引 / 硅光渗透率数据】</td></tr>
+    <tr><td>参考研报</td><td class="editable">【填写】券商研报 / 行业报告 / 公司公告</td></tr>
+  </table>
+</div>
+
+<!-- ==================== 使用说明 ==================== -->
+<div class="card" style="border:1px dashed var(--warn)">
+  <h2 style="color:var(--warn)">📖 使用说明</h2>
+  <ol style="font-size:12px;color:var(--muted);padding-left:20px;line-height:2">
+    <li><b>复制文件：</b>将此模板复制为 <code>【公司简称】-看板.html</code>，逐个公司填充</li>
+    <li><b>数据收集顺序：</b>②产业链定位 → ③需求侧 → ④供给侧 → ⑤个股画像 → ⑥同行对比 → ⑦投资结论</li>
+    <li><b>数据来源优先级：</b>公司年报 > 券商研报（Wind/慧博） > 行业报告（LightCounting/Yole/IDC） > 新闻/公告</li>
+    <li><b>更新频率：</b>季报后更新业绩数据，行业大事件后更新供需判断</li>
+    <li><b>核心纪律：</b>阶段判断先行 → 五维验证 → 对比择优 → 数据锚点定仓位</li>
+  </ol>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>太极实业 · 个股看板 · 600667.SH</title>
+<style>
+  :root{--bg1:#f7f8fa;--bg2:#ffffff;--bg3:#f0f2f6;--text:#111827;--muted:#6b7280;--accent:#1d4ed8;--accent2:#2563eb;--success:#059669;--warn:#d97706;--danger:#dc2626;--border:#e5e7eb;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;background:var(--bg1);color:var(--text);line-height:1.6;padding:20px;max-width:1200px;margin:0 auto}
+  h1{font-size:22px;margin-bottom:4px}
+  .subtitle{color:var(--muted);font-size:13px;margin-bottom:20px}
+
+  .step-title{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:18px 20px;border-radius:10px;margin:28px 0 16px;box-shadow:0 2px 8px rgba(29,78,216,0.15)}
+  .step-title .step-num{font-size:12px;opacity:0.8;margin-bottom:4px}
+  .step-title .step-main{font-size:18px;font-weight:700;margin-bottom:4px}
+  .step-title .step-question{font-size:13px;opacity:0.9;font-weight:400}
+
+  .sub-group{color:var(--accent);font-size:13px;font-weight:600;margin:20px 0 10px;display:flex;align-items:center;gap:8px;padding-left:4px}
+  .sub-group::before{content:"";width:3px;height:14px;background:var(--accent);border-radius:2px}
+
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+  .card h2{font-size:15px;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card h3{font-size:13px;color:var(--text);margin:14px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+  .card h4{font-size:12px;color:var(--accent);margin:14px 0 8px}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border)}
+  th{color:var(--muted);font-weight:500;background:var(--bg3)}
+  td{color:var(--text)}
+  .highlight{color:var(--accent);font-weight:600}
+  .up{color:var(--success)}
+  .down{color:var(--danger)}
+  .warn{color:var(--warn)}
+  .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;margin-right:4px}
+  .tag-green{background:rgba(5,150,105,0.1);color:var(--success)}
+  .tag-yellow{background:rgba(217,119,6,0.1);color:var(--warn)}
+  .tag-red{background:rgba(220,38,38,0.1);color:var(--danger)}
+  .tag-blue{background:rgba(29,78,216,0.1);color:var(--accent)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .metric-card{background:var(--bg3);border-radius:8px;padding:12px;text-align:center}
+  .metric-card .value{font-size:20px;font-weight:700;color:var(--accent)}
+  .metric-card .label{font-size:11px;color:var(--muted);margin-top:4px}
+  .note{font-size:11px;color:var(--muted);margin-top:8px;padding:8px;background:var(--bg3);border-radius:6px;border-left:3px solid var(--warn)}
+  .score-box{display:flex;gap:16px;margin-top:12px}
+  .score-item{flex:1;text-align:center;background:var(--bg3);padding:12px;border-radius:8px}
+  .score-item .score{font-size:28px;font-weight:700;color:var(--accent)}
+  .score-item .desc{font-size:11px;color:var(--muted);margin-top:4px}
+  ul{padding-left:18px;font-size:12px;color:var(--muted);line-height:1.9}
+
+  .step-summary{background:linear-gradient(135deg,rgba(29,78,216,0.05),rgba(37,99,235,0.08));border:1px solid rgba(29,78,216,0.2);border-radius:10px;padding:16px 18px;margin:8px 0 24px}
+  .step-summary h3{color:var(--accent);font-size:14px;margin:0 0 8px;border:none;padding:0;display:flex;align-items:center;gap:8px}
+  .step-summary p{font-size:13px;color:var(--text);line-height:1.8;margin:0}
+  .step-summary strong{color:var(--accent)}
+
+  .driver-card{background:var(--bg3);border-radius:8px;padding:12px;border-left:3px solid var(--accent)}
+  .driver-card .driver-title{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:4px}
+  .driver-card .driver-desc{font-size:11px;color:var(--muted);line-height:1.6}
+
+  .warning-box{background:linear-gradient(135deg,#fef2f2,#fef7f8);border:2px solid var(--danger);border-radius:10px;padding:16px;margin:12px 0}
+  .warning-box h4{color:var(--danger);font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .warning-box p,.warning-box li{font-size:12px;color:var(--text);line-height:1.8}
+  .warning-box ul{padding-left:16px;margin:6px 0 0}
+
+  .conclusion-box{background:linear-gradient(135deg,#fef2f2,#fef7f8);border:2px solid var(--danger);border-radius:10px;padding:20px;margin:16px 0}
+  .conclusion-box h2{color:var(--danger);font-size:16px;margin-bottom:12px}
+  .conclusion-box .final-score{font-size:48px;font-weight:900;color:var(--danger);text-align:center;margin:8px 0}
+  .conclusion-box .final-verdict{font-size:14px;color:var(--text);text-align:center;margin-bottom:12px;line-height:1.8}
+
+  @media(max-width:768px){
+    .grid2,.grid3{grid-template-columns:1fr}
+    body{padding:12px}
+  }
+</style>
+</head>
+<body>
+
+<h1>📋 太极实业 个股看板</h1>
+<p class="subtitle">半导体封测+洁净室工程 · 三步递进（产业趋势→公司壁垒→估值操作）| SK海力士合资+十一科技 | 数据更新：2026-07-01</p>
+
+<!-- ==================== 核心指标速览（红色警示） ==================== -->
+<div class="card" style="background:linear-gradient(135deg,#fef2f2,#fef7f8);border:1px solid rgba(220,38,38,0.25)">
+  <h2 style="color:var(--danger);font-size:14px;margin-bottom:12px">⚠️ 核心指标速览 · 估值极端警示</h2>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid rgba(220,38,38,0.2)">
+      <div style="font-size:20px;font-weight:700;color:var(--danger)">32.10</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">当前价（元）</div>
+      <div style="font-size:10px;color:var(--danger);margin-top:1px">+10.01% 涨停</div>
+    </div>
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid rgba(220,38,38,0.2)">
+      <div style="font-size:20px;font-weight:700;color:var(--warn)">671亿</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">总市值</div>
+      <div style="font-size:10px;color:var(--warn);margin-top:1px">远超纯封测同行</div>
+    </div>
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid rgba(220,38,38,0.2)">
+      <div style="font-size:20px;font-weight:700;color:var(--danger)">145.2x</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">2026E PE</div>
+      <div style="font-size:10px;color:var(--danger);margin-top:1px">极高（广发净利4.62亿）</div>
+    </div>
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid rgba(220,38,38,0.2)">
+      <div style="font-size:20px;font-weight:700;color:var(--danger)">135.5x</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">2027E PE</div>
+      <div style="font-size:10px;color:var(--danger);margin-top:1px">极高（广发净利4.95亿）</div>
+    </div>
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid rgba(220,38,38,0.2)">
+      <div style="font-size:20px;font-weight:700;color:var(--warn)">5.22%</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">2025A ROE</div>
+      <div style="font-size:10px;color:var(--warn);margin-top:1px">盈利能力弱</div>
+    </div>
+    <div style="text-align:center;padding:10px 8px;background:#fff;border-radius:8px;border:1px solid rgba(220,38,38,0.2)">
+      <div style="font-size:20px;font-weight:700;color:var(--danger)">4.48亿</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">2025A 净利润</div>
+      <div style="font-size:10px;color:var(--danger);margin-top:1px">同比-31.84%</div>
+    </div>
+  </div>
+  <div class="warning-box" style="margin-top:12px;border:none;background:rgba(220,38,38,0.06)">
+    <h4 style="font-size:12px;margin-bottom:4px">⚠️ 核心矛盾：题材与基本面严重错配</h4>
+    <p style="font-size:11px;line-height:1.7">太极实业是"三线混合标的"：<b>76%营收来自低毛利工程总包（毛利率1.96%）</b>，仅9%来自封测（毛利率17.9%）。市场以HBM/AI概念定价（146倍PE），但<b style="color:var(--danger)">公司公告明确否认涉及HBM</b>。</p>
+  </div>
+</div>
+
+<!-- ==================== 第一步：产业趋势 ==================== -->
+<div class="step-title">
+  <div class="step-num">第一步</div>
+  <div class="step-main">产业趋势</div>
+  <div class="step-question">💡 灵魂问题：为什么这个赛道值得看？先搞清楚大方向，再谈个股</div>
+</div>
+
+<!-- 1.1 下游客户 -->
+<div class="card">
+  <h2>1.1 下游客户 · 钱从谁的口袋里来？</h2>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:10px">四层需求框架：从高端到低端，看清太极赚的是哪一层的钱</p>
+  <table>
+    <tr><th style="width:50px">层级</th><th style="width:80px">需求来源</th><th style="width:180px">市场规模与信号</th><th>太极参与度</th><th style="width:100px">太极空间</th></tr>
+    <tr>
+      <td><b>L1</b><br/><span style="font-size:10px;color:var(--success)">SK海力士链</span></td>
+      <td>SK海力士DRAM/HBM（无锡基地）</td>
+      <td>2025年全球HBM市场300亿美元；SK海力士全球DRAM产能35%在无锡</td>
+      <td>海太半导体是SK海力士在华唯一DRAM后道封测基地；承接海力士40-50% DRAM封测+70% HBM封测；长约至2030年</td>
+      <td><span class="tag tag-green">高</span><br/><span style="font-size:10px;color:var(--warn)">但利润分成有限</span></td>
+    </tr>
+    <tr>
+      <td><b>L2</b><br/><span style="font-size:10px;color:var(--accent)">国内晶圆厂</span></td>
+      <td>中芯国际、长江存储、华虹等</td>
+      <td>国内晶圆厂扩产潮：中芯/长存/华虹等持续资本开支；十一科技在手订单430亿</td>
+      <td>十一科技是国内半导体洁净室EPC绝对龙头，长期服务头部晶圆厂</td>
+      <td><span class="tag tag-blue">极高</span><br/><span style="font-size:10px;color:var(--muted)">工程订单确定性高</span></td>
+    </tr>
+    <tr>
+      <td><b>L3</b><br/><span style="font-size:10px;color:var(--warn)">先进封装</span></td>
+      <td>CoWoS/2.5D/3D封装需求</td>
+      <td>2026年全球先进封装市场突破540亿美元；CoWoS产能缺口40%；2024-2030年2.5D/3D CAGR 19%</td>
+      <td>太极半导体FCBGA先进封装突破，但规模极小，未进入全球OSAT前十</td>
+      <td><span class="tag tag-yellow">低</span><br/><span style="font-size:10px;color:var(--muted)">技术追赶中，份额极小</span></td>
+    </tr>
+    <tr>
+      <td><b>L4</b><br/><span style="font-size:10px;color:var(--muted)">汽车/IoT/光伏</span></td>
+      <td>汽车电子封装、光伏电站运营</td>
+      <td>华天科技车规级封装第一梯队；安靠汽车电子占全球35%份额</td>
+      <td>光伏电站运营收入约0.82%营收占比，汽车/IoT封装几乎无布局</td>
+      <td><span class="tag tag-red">极低</span></td>
+    </tr>
+  </table>
+  <p class="note"><b>关键判断：</b>L1（SK海力士链）和L2（国内晶圆厂扩产）是太极实业的两大基本盘。但注意：海太半导体的盈利模式是"成本全额补偿+固定保底收益（年约2.7亿元）+超额分成"，HBM涨价的超额红利大部分归SK海力士，太极只拿固定加工费。</p>
+</div>
+
+<!-- 1.2 市场规模 -->
+<div class="card">
+  <h2>1.2 市场规模 · 天花板有多高？</h2>
+  <div class="grid3">
+    <div class="metric-card">
+      <div class="value">~660亿</div>
+      <div class="label">2024年 全球OSAT市场（美元）</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">~300亿</div>
+      <div class="label">2025年 全球HBM市场（美元，+87%）</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">540亿+</div>
+      <div class="label">2026E 先进封装市场（首次超传统封装）</div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div>
+      <h4>全球OSAT市场规模预测</h4>
+      <table>
+        <tr><th>年份</th><th>全球OSAT TAM（亿美元）</th><th>同比增速</th></tr>
+        <tr><td>2024</td><td>~660</td><td>—</td></tr>
+        <tr><td>2025E</td><td>~700</td><td class="up">+6%</td></tr>
+        <tr><td>2027E</td><td>~780</td><td>—</td></tr>
+        <tr><td>2030E</td><td>~930</td><td>CAGR 5.2%</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4>HBM市场规模预测</h4>
+      <table>
+        <tr><th>年份</th><th>HBM TAM（亿美元）</th><th>占DRAM比重</th></tr>
+        <tr><td>2024</td><td>160</td><td>16%</td></tr>
+        <tr><td>2025</td><td>300</td><td>28%</td></tr>
+        <tr><td>2027E</td><td>—</td><td>30%（DRAM投片）</td></tr>
+        <tr><td style="color:var(--danger);font-weight:600">供需缺口</td><td>2025-2026年约50%</td><td>—</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>封测环节在半导体产业链中的利润分配</h3>
+  <ul>
+    <li><b>IC设计：</b>毛利率50-60%+（但在下降，先进制程流片成本飙升）</li>
+    <li><b>晶圆制造：</b>毛利率50-55%（台积电）</li>
+    <li><b>OSAT整体：</b>毛利率14-15%，净利率4-5%（但在上升，先进封装溢价）</li>
+    <li><b>OSAT先进封装：</b>毛利率接近前端制造水平，单片CoWoS ASP约1万美元</li>
+  </ul>
+  <p class="note"><b>核心判断：</b>太极实业主要受益于L2（国内晶圆厂扩产的工程需求）而非L1/L3（封测技术升级），因为封测收入仅占9%，且是固定收益模式。</p>
+</div>
+
+<!-- 1.3 三大驱动力 -->
+<div class="card">
+  <h2>1.3 三大驱动力 · 什么在推动这个行业？</h2>
+  <div class="grid3">
+    <div class="driver-card">
+      <div class="driver-title">① AI算力→HBM/CoWoS爆发</div>
+      <div class="driver-desc">全球HBM市场2025年达300亿美元（+87%），CoWoS产能缺口40%，台积电CoWoS月产能从2025年8-9万片→2027年19-20万片。<br/><br/><span style="color:var(--danger);font-weight:600">但太极实业不直接受益HBM涨价（固定收益模式），仅间接受益于SK海力士无锡产能扩张。</span></div>
+    </div>
+    <div class="driver-card" style="border-left-color:var(--success)">
+      <div class="driver-title" style="color:var(--success)">② 国内晶圆厂扩产潮</div>
+      <div class="driver-desc">中芯国际/长江存储/华虹等持续扩产，十一科技在手订单430亿元（半导体类占六成+）。2026年2月中标华虹FAB9B项目37.78亿元。<br/><br/><span style="color:var(--success);font-weight:600">这是太极实业最确定的增长来源。</span></div>
+    </div>
+    <div class="driver-card" style="border-left-color:var(--warn)">
+      <div class="driver-title" style="color:var(--warn)">③ 国产替代+先进封装追赶</div>
+      <div class="driver-desc">国产封测与台积电先进封装代际差距从5-7年压缩到3-5年。<br/><br/><span style="color:var(--warn);font-weight:600">但太极实业在先进封装领域技术落后于长电科技和通富微电，FCBGA刚突破，未进入全球OSAT前十。</span></div>
+    </div>
+  </div>
+  <p class="note" style="border-left-color:var(--danger)"><b>注意：</b>三大驱动力中，太极实业真正深度受益的只有②（晶圆厂扩产工程），①③的受益程度有限且间接。</p>
+</div>
+
+<!-- 1.4 需求刚性 -->
+<div class="card">
+  <h2>1.4 需求刚性 · 五问验证</h2>
+  <table>
+    <tr><th style="width:30px">#</th><th style="width:150px">问题</th><th>结论</th></tr>
+    <tr><td>1</td><td>必须买还是可以买？</td><td><span class="tag tag-yellow">部分刚性</span> 晶圆厂建厂必须做洁净室工程（十一科技受益），但封测环节有替代供应商</td></tr>
+    <tr><td>2</td><td>下游capex增速>30%？</td><td><span class="tag tag-green">是</span> 国内晶圆厂capex持续高增，SK海力士持续扩产无锡基地</td></tr>
+    <tr><td>3</td><td>需求增长线性还是非线性？</td><td><span class="tag tag-yellow">分业务</span> 工程总包偏线性增长；HBM/CoWoS非线性爆发但太极不直接受益涨价</td></tr>
+    <tr><td>4</td><td>政策/地缘催化？</td><td><span class="tag tag-yellow">是</span> 美国限制DUV出口对SK海力士无锡厂构成风险，间接影响海太半导体</td></tr>
+    <tr><td>5</td><td>需求已被定价？</td><td><span class="tag tag-red">严重过度定价</span> 市场以HBM/AI概念给太极146倍PE，但公司公告明确否认涉及HBM</td></tr>
+  </table>
+  <p class="note" style="border-left-color:var(--danger)"><b>刚性结论：</b>5问中2问为"强刚性"（晶圆厂工程+SK海力士扩产），2问为"中等"，1问为"严重过度定价"。<b>太极实业的"需求刚性"被市场严重夸大了——公司76%营收来自工程总包，封测仅9%且是固定收益模式，HBM涨价与太极利润无关。</b></p>
+</div>
+
+<!-- 1.5 全球玩家图谱 -->
+<div class="card">
+  <h2>1.5 全球玩家图谱 · OSAT竞争格局</h2>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:8px">CR3约50%，寡头格局。海太半导体未进入前十。</p>
+  <table>
+    <tr><th style="width:40px">排名</th><th style="width:90px">厂商</th><th style="width:70px">地区</th><th style="width:80px">全球市占率</th><th>定位</th><th>先进封装能力</th></tr>
+    <tr><td>1</td><td><b>日月光(ASE)</b></td><td>中国台湾</td><td>26.1%</td><td>全球OSAT绝对龙头，全场景覆盖</td><td>CoWoS-S中低端，2027年2-4.5万片</td></tr>
+    <tr><td>2</td><td><b>安靠(Amkor)</b></td><td>美国</td><td>14.3%</td><td>汽车/高端封装强者</td><td>汽车电子占全球35%</td></tr>
+    <tr><td>3</td><td><b>长电科技</b></td><td>中国大陆</td><td>12.2%</td><td>国内封测龙头，全栈能力</td><td>2.5D/3D+CPO+全栈，2026年固投100亿</td></tr>
+    <tr><td>4</td><td><b>通富微电</b></td><td>中国大陆</td><td>~7-8%</td><td>AMD核心供应商，Chiplet全球最大</td><td>HBM高端+AMD Chiplet</td></tr>
+    <tr><td>5</td><td><b>力成科技</b></td><td>中国台湾</td><td>~3-4%</td><td>存储封测</td><td>—</td></tr>
+    <tr><td>6</td><td><b>华天科技</b></td><td>中国大陆</td><td>~5%</td><td>车规级封装第一梯队</td><td>华天先进聚焦2.5D/3D</td></tr>
+    <tr style="background:rgba(220,38,38,0.04)">
+      <td style="color:var(--muted)">—</td>
+      <td><b style="color:var(--danger)">海太半导体<br/><span style="font-size:10px">（太极子公司）</span></b></td>
+      <td>中国大陆</td>
+      <td style="color:var(--danger);font-weight:600">未进入前十</td>
+      <td>SK海力士无锡厂唯一封测合资伙伴</td>
+      <td>DRAM/HBM封测稳定量产</td>
+    </tr>
+  </table>
+  <p class="note"><b>太极实业/海太半导体的特殊定位：</b>不是独立OSAT，而是SK海力士的"影子封测厂"——99%产能专供SK海力士，不参与市场化竞争。这种模式的优点是订单确定性极高（十年长约），缺点是无法分享HBM涨价红利，成长性受海力士无锡产能天花板限制。</p>
+  <p style="font-size:11px;color:var(--muted);margin-top:6px">中国封测格局（2025年）：长电科技42% + 通富微电30% + 华天科技19% = 前三合计>90%。海太半导体不在国内封测排名之列（因统计口径不同，合资身份）。</p>
+</div>
+
+<!-- 1.6 竞争格局评估 -->
+<div class="card">
+  <h2>1.6 竞争格局评估 · 海太 vs 长电 vs 通富</h2>
+  <table>
+    <tr><th style="width:120px">维度</th><th>海太半导体（太极子公司）</th><th>长电科技</th><th>通富微电</th></tr>
+    <tr><td><b>全球排名</b></td><td style="color:var(--danger)">未进入前十</td><td>全球第三（12.2%）</td><td>全球第四（7-8%）</td></tr>
+    <tr><td><b>绑定客户</b></td><td>SK海力士（99%产能依赖）</td><td>高通/博通/英伟达/海力士等多元</td><td>AMD>50%+SK海力士+三星</td></tr>
+    <tr><td><b>技术等级</b></td><td>DRAM/HBM封测（稳定量产）</td><td>全场景覆盖，2.5D/3D全栈</td><td>HBM高端+AMD Chiplet</td></tr>
+    <tr><td><b>封测营收</b></td><td>~28亿（按9.3%占比推算）</td><td>388.7亿</td><td>279.2亿</td></tr>
+    <tr><td><b>毛利率</b></td><td>~17.9%</td><td>14.55%</td><td>13.32%</td></tr>
+    <tr><td><b>盈利模式</b></td><td>成本+固定收益（极稳定）</td><td>传统封测代工</td><td>传统封测代工</td></tr>
+    <tr><td><b>成长弹性</b></td><td style="color:var(--warn)">低（固定收益天花板）</td><td style="color:var(--success)">高（全栈+先进封装放量）</td><td style="color:var(--success)">极高（AI算力弹性最大）</td></tr>
+  </table>
+
+  <h3>十一科技 vs 工程总包同行</h3>
+  <p style="font-size:12px;color:var(--muted);line-height:1.8">十一科技是国内半导体洁净室EPC绝对龙头，在手订单430亿，核心客户中芯国际/长江存储/华虹。主要竞争对手为中电二公司/中电四公司，但十一科技市场份额遥遥领先。</p>
+</div>
+
+<!-- 1.7 上游供应链 -->
+<div class="card">
+  <h2>1.7 上游供应链 · 瓶颈在哪里？</h2>
+  <div class="grid2">
+    <div>
+      <h4>封测业务（海太半导体）上游</h4>
+      <table>
+        <tr><th>环节</th><th>核心材料/设备</th><th>主要供应商</th><th>供应风险</th></tr>
+        <tr><td>封装基板</td><td>ABF载板、BT载板</td><td>欣兴电子、景硕科技（台湾）</td><td><span class="tag tag-red">高</span> ABF载板被台系/日系垄断</td></tr>
+        <tr><td>封装材料</td><td>键合线、塑封料、DAF</td><td>贺利氏、住友电木</td><td><span class="tag tag-yellow">中</span> 国产替代进展较快</td></tr>
+        <tr><td>测试设备</td><td>ATE测试机、探针台</td><td>爱德万、泰瑞达</td><td><span class="tag tag-red">高</span> 高端ATE被美日垄断</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4>工程总包（十一科技）上游</h4>
+      <table>
+        <tr><th>环节</th><th>核心材料/设备</th><th>供应风险</th></tr>
+        <tr><td>洁净室建设材料</td><td>彩钢板、HEPA过滤器、FFU</td><td><span class="tag tag-green">低</span> 国内供应充足</td></tr>
+        <tr><td>机电安装</td><td>管道、电气、暖通</td><td><span class="tag tag-green">低</span> 充分竞争</td></tr>
+      </table>
+    </div>
+  </div>
+  <h3>瓶颈识别</h3>
+  <ul>
+    <li>ABF载板高度依赖台系/日系供应商，国产化率极低</li>
+    <li>高端ATE测试机被爱德万/泰瑞达垄断</li>
+    <li>美国DUV出口管制对SK海力士无锡厂构成风险，间接影响海太半导体订单</li>
+  </ul>
+</div>
+
+<!-- 1.8 技术路线演进与风险 -->
+<div class="card">
+  <h2>1.8 技术路线演进与风险</h2>
+  <table>
+    <tr><th style="width:70px">代际</th><th style="width:110px">技术路线</th><th>核心特征</th><th style="width:100px">代表厂商</th><th style="width:130px">太极状态</th></tr>
+    <tr><td>传统封装</td><td>Wire Bonding引线键合</td><td>成本最低，低Pin数</td><td>全行业</td><td><span class="tag tag-green">海太可做</span></td></tr>
+    <tr><td>SiP</td><td>系统级封装</td><td>多芯片集成</td><td>日月光/安靠</td><td><span class="tag tag-yellow">未重点布局</span></td></tr>
+    <tr><td>2.5D</td><td>CoWoS（硅中介层）</td><td>芯片+HBM高带宽互联</td><td>台积电垄断90%高端</td><td><span class="tag tag-red">未涉及</span></td></tr>
+    <tr><td>3D</td><td>HBM TSV堆叠</td><td>垂直堆叠，12-16层</td><td>SK海力士/三星/美光</td><td><span class="tag tag-blue">后道封测（非TSV）</span></td></tr>
+    <tr><td>下一代</td><td>SoIC混合键合</td><td>无凸块铜-铜键合</td><td>台积电研发中</td><td><span class="tag tag-red">未涉及</span></td></tr>
+  </table>
+
+  <div class="warning-box">
+    <h4>⚠️ 关键澄清</h4>
+    <p><b>海太半导体做的是HBM的"后道封测"（封装+测试），不是HBM的"TSV制造"和"Die堆叠"</b>。HBM的核心技术难点在TSV和堆叠（由SK海力士完成），后道封测的技术壁垒相对较低。市场混淆了这两个环节。</p>
+  </div>
+
+  <h3>替代技术风险评估</h3>
+  <ul>
+    <li>SK海力士可能自建封测产能替代海太——<span class="tag tag-yellow">概率低</span>，因为四期合同到2030年</li>
+    <li>美国DUV出口限制影响无锡厂——<span class="tag tag-yellow">概率中</span>，但对太极影响间接</li>
+    <li>先进封装（CoWoS/Chiplet）替代传统封测——长期趋势，但太极不参与先进封装竞争</li>
+  </ul>
+</div>
+
+<!-- 第一步小结 -->
+<div class="step-summary">
+  <h3>📌 第一步小结</h3>
+  <p>封测行业正处于先进封装驱动的结构升级期，HBM/CoWoS需求爆发但太极实业受益有限。太极实业的真正基本盘是十一科技的工程总包（76%营收），封测仅占9%且为SK海力士固定收益模式。<strong>市场以HBM/AI概念定价（146倍PE），但公司公告明确否认涉及HBM——这是当前最大的"题材与基本面错配"。</strong>估值是否合理取决于你对十一科技工程订单持续性+海太固定收益确定性的判断，而非HBM故事。</p>
+</div>
+
+<!-- ==================== 第二步：公司壁垒 ==================== -->
+<div class="step-title">
+  <div class="step-num">第二步</div>
+  <div class="step-main">公司壁垒</div>
+  <div class="step-question">💡 灵魂问题：这家公司的护城河到底有多深？是合同壁垒还是技术壁垒？</div>
+</div>
+
+<!-- 2.1 公司的家底 -->
+<div class="card">
+  <h2>2.1 公司的家底</h2>
+  <div class="grid2">
+    <div>
+      <h4>公司名片</h4>
+      <table>
+        <tr><th style="width:80px">项目</th><th>信息</th></tr>
+        <tr><td>公司全称</td><td>无锡太极实业股份有限公司</td></tr>
+        <tr><td>股票代码</td><td><b>600667.SH</b></td></tr>
+        <tr><td>实控人</td><td>无锡产业发展集团（无锡市国资委）</td></tr>
+        <tr><td>行业地位</td><td>十一科技=国内半导体洁净室EPC龙头；海太半导体=SK海力士在华唯一DRAM封测合资</td></tr>
+        <tr><td>员工总数</td><td>~9,685人（2025年底）</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4>产能布局</h4>
+      <table>
+        <tr><th>子公司</th><th>股权</th><th>核心业务</th><th>产能/规模</th></tr>
+        <tr><td><b>海太半导体</b></td><td>太极55%/SK海力士45%</td><td>DRAM/HBM后道封测</td><td>月产能12万片12寸晶圆，良率99%</td></tr>
+        <tr><td>太极半导体</td><td>全资</td><td>集成电路封装测试</td><td>FCBGA突破，32层DRAM堆叠，300+层NAND验证量产</td></tr>
+        <tr><td>十一科技</td><td>全资</td><td>半导体/面板洁净室EPC</td><td>在手订单约430亿，半导体类占六成+</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>收入结构（2025年）</h3>
+  <table>
+    <tr><th>业务板块</th><th>营收（亿元）</th><th>占比</th><th>毛利率</th><th>同比</th></tr>
+    <tr><td><b>工程总包（十一科技）</b></td><td>~234.66</td><td><b>76.47%</b></td><td style="color:var(--danger)">1.96%</td><td>占比下降~3pct</td></tr>
+    <tr><td>封装测试（海太+太极半导体）</td><td>~28.53</td><td>9.30%</td><td>17.90%</td><td>—</td></tr>
+    <tr><td>设计和咨询</td><td>~21.48</td><td>7.00%</td><td>—</td><td>—</td></tr>
+    <tr><td>光伏发电</td><td>~2.52</td><td>0.82%</td><td>~42%</td><td>—</td></tr>
+  </table>
+
+  <h3>核心财务趋势</h3>
+  <table>
+    <tr><th>指标</th><th>2023</th><th>2024</th><th>2025</th><th>变化趋势</th></tr>
+    <tr><td>营收(亿)</td><td>—</td><td>351.72</td><td>306.82</td><td class="down">-12.77% ↓</td></tr>
+    <tr><td>净利润(亿)</td><td>—</td><td>6.57</td><td>4.48</td><td class="down">-31.84% ↓↓</td></tr>
+    <tr><td>毛利率</td><td>—</td><td>~8%</td><td>7.65%</td><td class="down">微降</td></tr>
+    <tr><td>ROE</td><td>—</td><td>~7%</td><td>5.22%</td><td class="down">下降</td></tr>
+  </table>
+</div>
+
+<!-- 2.2 公司的壁垒 -->
+<div class="card">
+  <h2>2.2 公司的壁垒 · 四维度评估</h2>
+  <table>
+    <tr><th style="width:80px">维度</th><th style="width:60px">评分</th><th>详情</th></tr>
+    <tr><td>技术壁垒</td><td>★★★☆☆</td><td>海太有DRAM/HBM封测能力但非核心技术（TSV在海力士端）；太极半导体FCBGA刚突破；十一科技工程能力强但非高壁垒</td></tr>
+    <tr><td>客户壁垒</td><td>★★★★☆</td><td>SK海力士十年长约（至2030年）绑定极深；十一科技深度服务中芯/长存/华虹，工程客户粘性高</td></tr>
+    <tr><td>规模壁垒</td><td>★★☆☆☆</td><td>封测规模小（未进全球前十）；工程总包规模大但毛利率极低</td></tr>
+    <tr><td>资源壁垒</td><td>★★★☆☆</td><td>国资背景（无锡市国资委）；SK海力士合资深度绑定</td></tr>
+  </table>
+  <p class="note" style="border-left-color:var(--danger)"><b>壁垒核心问题：</b>太极实业的"壁垒"本质上是<b>合同壁垒</b>（十年长约+工程客户关系）而非<b>技术壁垒</b>。技术壁垒掌握在SK海力士（TSV/堆叠）和台积电（CoWoS）手中，太极只做相对低壁垒的后道封测和工程建设。</p>
+</div>
+
+<!-- 2.3 公司的业绩 -->
+<div class="card">
+  <h2>2.3 公司的业绩 · 季度趋势</h2>
+  <table>
+    <tr><th>季度</th><th>营收(亿)</th><th>净利润(亿)</th><th>营收同比</th><th>净利同比</th><th>毛利率</th></tr>
+    <tr><td>2025H1</td><td>154.42</td><td>3.27</td><td class="down">-5.91%</td><td class="down">-13.46%</td><td>~8%</td></tr>
+    <tr><td>2025前三季度</td><td>225.93</td><td>4.42</td><td class="down">-8.09%</td><td class="down">-13.92%</td><td>~7.5%</td></tr>
+    <tr style="background:rgba(220,38,38,0.04)">
+      <td>2025Q4</td><td>80.88</td><td>0.064</td><td class="down">-23.63%</td><td class="down" style="font-weight:700">-95.58%</td><td>—</td>
+    </tr>
+    <tr style="background:rgba(220,38,38,0.06)">
+      <td><b>2025全年</b></td><td><b>306.82</b></td><td><b>4.48</b></td><td class="down"><b>-12.77%</b></td><td class="down" style="font-weight:700"><b>-31.84%</b></td><td><b>7.65%</b></td>
+    </tr>
+    <tr>
+      <td>2026Q1</td><td>66.58</td><td>1.29</td><td class="down">-0.91%</td><td class="up" style="font-weight:600">+9.48%</td><td>6.90%</td>
+    </tr>
+  </table>
+
+  <h3>增速差分析</h3>
+  <p style="font-size:12px;color:var(--text);line-height:1.8">营收持续下滑（-12.77%），净利润下滑更快（-31.84%），营收降但利润降更多 → 说明不是议价能力提升，而是<b style="color:var(--danger)">规模效应反噬</b>——营收下滑但固定成本刚性，导致利润率恶化。这与沪电/生益的"营收增利润更快"形成鲜明对比。</p>
+
+  <h3>现金流质量</h3>
+  <p style="font-size:12px;color:var(--text);line-height:1.8">2025年经营现金流仅<b style="color:var(--danger)">4.38亿元（同比-79.87%）</b>，净现比仅0.98（&lt;1），现金流质量恶化。应收账款超62亿元，是净利润的13倍以上。</p>
+</div>
+
+<!-- 2.4 同行对比 -->
+<div class="card">
+  <h2>2.4 同行对比 · 多维度</h2>
+  <table>
+    <tr><th>维度</th><th><b>太极实业</b></th><th>长电科技</th><th>通富微电</th><th>华天科技</th></tr>
+    <tr><td>代码</td><td><b>600667.SH</b></td><td>600584.SH</td><td>002156.SZ</td><td>002185.SZ</td></tr>
+    <tr><td>总市值</td><td><b>671亿</b></td><td>685亿</td><td>—</td><td>~702亿</td></tr>
+    <tr><td>营收(2025亿)</td><td>306.82</td><td>—</td><td>279.2</td><td>172.1</td></tr>
+    <tr><td>净利润(2025亿)</td><td>4.48</td><td>—</td><td>—</td><td>扭亏</td></tr>
+    <tr><td>毛利率</td><td style="color:var(--danger)">7.65%</td><td>14.55%</td><td>13.32%</td><td>—</td></tr>
+    <tr><td>ROE</td><td style="color:var(--warn)">5.22%</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr style="background:rgba(220,38,38,0.04)">
+      <td><b>PE(TTM)</b></td>
+      <td style="color:var(--danger);font-weight:700;font-size:14px">146x</td>
+      <td>43x</td><td>72-80x</td><td>30-85x</td>
+    </tr>
+    <tr>
+      <td>2026Q1净利增速</td><td style="color:var(--warn)">+9.48%</td><td class="up">+42.7%</td><td class="up" style="font-weight:700">+224.5%</td><td>扭亏</td></tr>
+    <tr><td>主营</td><td>工程76%+封测9%</td><td>纯封测龙头</td><td>纯封测</td><td>纯封测</td></tr>
+  </table>
+  <p class="note" style="border-left-color:var(--danger)"><b>关键发现：</b>太极实业PE最高（146x）但利润增速最低（+9.48%）。同行中通富微电增速最高（+224.5%）但PE仅72-80x。太极的估值与基本面严重错配。</p>
+</div>
+
+<!-- 2.5 生意本质 -->
+<div class="card">
+  <h2>2.5 生意本质 · 段永平式判断</h2>
+  <div class="grid2">
+    <div>
+      <h4>商业模式分析</h4>
+      <ul>
+        <li><b>十一科技（76%营收）：</b>半导体/面板洁净室EPC工程总包，毛利率1.96%，净利率不足2%。本质是"人力密集型工程服务"，不是高壁垒生意。</li>
+        <li><b>海太半导体（9%营收）：</b>SK海力士合资封测厂，"成本全额补偿+固定保底收益（年约2.7亿元）+超额分成"。本质是"固定收益加工费"，不是高弹性生意。</li>
+      </ul>
+    </div>
+    <div>
+      <h4>现金流特征</h4>
+      <ul>
+        <li>应收账款和合同资产合计超<b style="color:var(--danger)">170亿元</b>，说明工程总包回款慢、垫资严重</li>
+        <li>2025年经营现金流同比<b style="color:var(--danger)">-80%</b>，进一步恶化</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warning-box">
+    <h4>⚠️ 段永平式判断：这是一门"苦生意"</h4>
+    <p>300亿营收只赚4.5亿净利润（净利率1.81%），毛利率7.65%远低于同行（14-15%）。市场给146倍PE，相当于假设未来净利润要增长到46亿才能匹配当前估值，但公司公告否认HBM且工程业务看不到爆发性增长。</p>
+  </div>
+</div>
+
+<!-- 2.6 综合评估 -->
+<div class="card">
+  <h2>2.6 综合评估 · 四要素+三看趋势</h2>
+  <div class="grid2">
+    <div>
+      <h4>四要素评分</h4>
+      <table>
+        <tr><th>要素</th><th>评分</th><th>理由</th></tr>
+        <tr><td>壁垒</td><td style="color:var(--danger);font-weight:700">4/10</td><td>合同壁垒（长约+客户关系）而非技术壁垒，技术掌握在海力士/台积电手中</td></tr>
+        <tr><td>国产化率</td><td>6/10</td><td>十一科技是国内EPC龙头（市占率领先），但封测领域全球份额极小</td></tr>
+        <tr><td>订单可见度</td><td style="color:var(--success)">7/10</td><td>十一科技在手430亿订单+海太长约至2030年，订单确定性高</td></tr>
+        <tr><td>增长空间</td><td style="color:var(--danger);font-weight:700">3/10</td><td>工程总包低毛利难增长，封测固定收益天花板低，看不到爆发性增长点</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4>三看趋势</h4>
+      <table>
+        <tr><th>维度</th><th>2024</th><th>2025</th><th>2026Q1</th><th>趋势判断</th></tr>
+        <tr><td>经营现金流(亿)</td><td>21.75</td><td style="color:var(--danger)">4.38</td><td>—</td><td class="down">大幅恶化 ↓↓</td></tr>
+        <tr><td>毛利率</td><td>~8%</td><td>7.65%</td><td style="color:var(--danger)">6.90%</td><td class="down">持续下行 ↓</td></tr>
+        <tr><td>增速差(营收-净利)</td><td>—</td><td style="color:var(--danger)">-19pct</td><td>—</td><td class="down">规模效应反噬 ↓</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>证伪信号清单</h3>
+  <table>
+    <tr><th style="width:30px">#</th><th>证伪信号</th><th style="width:100px">概率/影响</th></tr>
+    <tr><td>1</td><td>SK海力士决定自建封测产能替代海太（客户流失）</td><td><span class="tag tag-red">概率低但致命</span></td></tr>
+    <tr><td>2</td><td>十一科技新签工程订单大幅下滑（工程业务萎缩）</td><td>—</td></tr>
+    <tr><td>3</td><td>2026年净利润低于4亿元（持续下滑）</td><td>—</td></tr>
+    <tr><td>4</td><td>美国扩大DUV出口限制影响无锡DRAM厂产能</td><td>—</td></tr>
+    <tr><td>5</td><td>市场发现"HBM概念"与实际业务无关，估值回归</td><td><span class="tag tag-red">高风险</span></td></tr>
+  </table>
+</div>
+
+<!-- 第二步小结 -->
+<div class="step-summary">
+  <h3>📌 第二步小结</h3>
+  <p>太极实业的护城河是"合同壁垒"（十年长约+工程客户关系）而非技术壁垒。财务质量堪忧：营收下滑（-12.77%）、净利润暴跌（-31.84%）、毛利率持续下行（8%→6.9%）、现金流恶化（-80%）、应收账款62亿+。<strong>核心矛盾：市场以146倍PE的"AI/HBM成长股"定价，但公司实际是净利率1.81%的"工程+加工"混合体，2025年业绩还在下滑。</strong></p>
+</div>
+
+<!-- ==================== 第三步：估值与操作 ==================== -->
+<div class="step-title">
+  <div class="step-num">第三步</div>
+  <div class="step-main">估值与操作</div>
+  <div class="step-question">💡 灵魂问题：146倍PE买一家净利率1.81%的工程+加工公司，合理吗？</div>
+</div>
+
+<!-- 3.1 机构预期 -->
+<div class="card">
+  <h2>3.1 机构预期 · 谁在看好？谁在唱空？</h2>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:8px">注意：仅有广发证券1家给出定量预测，机构覆盖度极低。</p>
+  <table>
+    <tr><th>机构</th><th>类型</th><th>评级</th><th>目标价(元)</th><th>核心逻辑</th><th>2026E净利(亿)</th><th>2027E净利(亿)</th></tr>
+    <tr><td>摩根士丹利</td><td>国际</td><td>增持</td><td>33.5</td><td>国内唯一HBM封测+半导体工程双龙头</td><td>—</td><td>—</td></tr>
+    <tr><td>里昂证券</td><td>国际</td><td>乐观</td><td>36.0</td><td>AI HBM存储刚需+晶圆厂扩产红利</td><td>—</td><td>—</td></tr>
+    <tr><td style="background:rgba(220,38,38,0.04)"><b>广发证券</b></td><td>国内</td><td>未评级</td><td>—</td><td>—</td><td><b>4.62</b></td><td><b>4.95</b></td></tr>
+    <tr><td>国盛证券</td><td>国内</td><td>买入</td><td>未披露</td><td>HBM封测紧缺+先进制程洁净工程紧缺</td><td>—</td><td>—</td></tr>
+    <tr><td>中邮证券</td><td>国内</td><td>买入</td><td>未披露</td><td>AI算力厂商HBM库存低位，高景气18个月+</td><td>—</td><td>—</td></tr>
+    <tr><td>野村东方国际</td><td>合资</td><td>增持</td><td>未披露</td><td>双主业布局稀缺</td><td>—</td><td>—</td></tr>
+  </table>
+  <p class="note"><b>分歧度：</b>国际投行目标价33.5-36元（当前价32.10元已接近），但这些目标价基于什么假设不清楚。如果基于广发净利润预测4.62亿，当前PE=145x，远超目标价隐含PE。</p>
+</div>
+
+<!-- 3.2 资金动向 -->
+<div class="card">
+  <h2>3.2 资金动向 · 钱在往哪流？</h2>
+  <table>
+    <tr><th>日期</th><th>收盘价(元)</th><th>涨跌幅</th><th>主力净流入(万)</th></tr>
+    <tr><td>06-23</td><td>20.92</td><td class="down">-7.31%</td><td class="down">-84,834</td></tr>
+    <tr><td>06-24</td><td>23.01</td><td class="up">+9.99%（涨停）</td><td class="up">+130,558</td></tr>
+    <tr><td>06-25</td><td>25.31</td><td class="up">+10.00%（涨停）</td><td class="up">+14,744</td></tr>
+    <tr><td>06-26</td><td>26.88</td><td class="up">+6.20%</td><td class="down">-33,833</td></tr>
+    <tr><td>06-29</td><td>29.00</td><td class="up">+7.89%</td><td class="down">-127,255</td></tr>
+    <tr><td>07-01</td><td>32.10</td><td class="up" style="font-weight:700">+10.01%（涨停）</td><td class="up">+68,000（估算）</td></tr>
+  </table>
+  <p style="font-size:12px;color:var(--muted);margin-top:8px">5日合计（06-23至06-29）：主力净流出约<b style="color:var(--danger)">10.06亿元</b>。</p>
+  <p class="note" style="border-left-color:var(--warn)"><b>信号判断：</b>短期资金呈现"涨停日流入、非涨停日大幅流出"的博弈格局。6月26日北向资金净买入4.82亿元（龙虎榜数据）。换手率极高（19.85%），典型的题材炒作特征。</p>
+</div>
+
+<!-- 3.3 投资结论 -->
+<div class="card">
+  <h2>3.3 投资结论</h2>
+
+  <h3>估值锚定（基于广发证券唯一定量预测）</h3>
+  <table>
+    <tr><th>基准</th><th>2026E PE</th><th>2027E PE</th><th>PEG</th></tr>
+    <tr>
+      <td>广发预测（4.62亿/4.95亿）</td>
+      <td style="color:var(--danger);font-weight:700;font-size:14px">145.2x</td>
+      <td style="color:var(--danger);font-weight:700;font-size:14px">135.5x</td>
+      <td style="color:var(--danger);font-weight:700;font-size:14px">47.1</td>
+    </tr>
+  </table>
+  <p style="font-size:12px;color:var(--text);line-height:1.8;margin-top:8px"><b>当前估值极端：</b>PE(TTM) 146倍，处于近3年/近5年100%分位。PEG=47.1（远超合理区间PEG&lt;1）。即使假设净利润增长到10亿（翻倍），PE仍高达67倍。</p>
+
+  <h3>同行估值对比</h3>
+  <table>
+    <tr><th>公司</th><th>PE(TTM)</th><th>2026Q1净利增速</th></tr>
+    <tr style="background:rgba(220,38,38,0.04)">
+      <td><b>太极实业</b></td>
+      <td style="color:var(--danger);font-weight:700;font-size:14px">146x</td>
+      <td style="color:var(--warn)">+9.48%</td>
+    </tr>
+    <tr><td>长电科技</td><td>43x</td><td class="up">+42.7%</td></tr>
+    <tr><td>通富微电</td><td>72-80x</td><td class="up" style="font-weight:700">+224.5%</td></tr>
+  </table>
+  <p style="font-size:12px;color:var(--muted);margin-top:4px">太极实业PE是长电科技的3.4倍，但利润增速仅为其1/5。估值与基本面严重错配。</p>
+
+  <!-- 红色醒目风险警告框 -->
+  <div class="warning-box">
+    <h4>⚠️ 核心风险提示</h4>
+    <ul>
+      <li><b style="color:var(--danger)">2026年6月25日公司公告明确否认涉及HBM产品</b>——市场炒作的"核心卖点"被证伪</li>
+      <li>市场以"HBM概念股"炒作，但实际76%营收来自低毛利工程总包</li>
+      <li><b>146倍PE意味着需要净利润增长到46亿才能匹配</b>——从4.5亿到46亿需要10倍增长</li>
+      <li>近期连续涨停+高换手率（19.85%）是典型题材炒作特征</li>
+    </ul>
+  </div>
+
+  <!-- 题材与基本面错配的核心矛盾 -->
+  <div style="background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;border-radius:10px;padding:18px;margin:12px 0;text-align:center">
+    <div style="font-size:16px;font-weight:900;margin-bottom:6px">⚠️ 题材与基本面错配 · 核心矛盾</div>
+    <div style="font-size:13px;line-height:1.8;opacity:0.95">市场讲的故事：AI/HBM成长股，146倍PE，对标全球先进封装龙头<br/>公司的现实：76%营收=工程总包（毛利率1.96%），9%=封测（固定收益），净利率1.81%，营收下滑12%，净利润下滑32%<br/><b>结论：故事的定价与现实的业绩严重矛盾</b></div>
+  </div>
+
+  <h3>操作建议</h3>
+  <table>
+    <tr><th style="width:100px">维度</th><th>判断</th></tr>
+    <tr><td>当前估值</td><td><span class="tag tag-red">严重高估</span> 32.10元不符合任何成长股估值框架</td></tr>
+    <tr><td>追高建议</td><td><span class="tag tag-red" style="font-size:13px;font-weight:700">不建议追高</span> 题材炒作退潮后估值回归风险极大</td></tr>
+    <tr><td>合理估值区间</td><td>PE 30-40x对应股价约<b>7-9元</b>（基于广发预测净利4.62亿）</td></tr>
+    <tr><td>止损线</td><td>无（当前价位不建议建仓）</td></tr>
+    <tr><td>持有周期</td><td>短线题材博弈（<b>非价值投资标的</b>）</td></tr>
+  </table>
+</div>
+
+<!-- 第三步小结 -->
+<div class="step-summary">
+  <h3>📌 第三步小结</h3>
+  <p>太极实业是当前A股市场"题材与基本面错配"最极端的案例之一。146倍PE对应一家净利率1.81%、营收下滑12%、净利润下滑32%的工程+加工混合体，严重脱离基本面。公司公告已否认涉及HBM，市场炒作的"AI/HBM故事"与实际业务无关。<strong>结论：高风险投机标的，不建议以当前价格买入。</strong></p>
+</div>
+
+<!-- ==================== 全局投资结论 ==================== -->
+<div class="conclusion-box">
+  <h2>📋 全局投资结论</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:12px 0">
+    <div style="text-align:center;background:rgba(255,255,255,0.7);border-radius:8px;padding:14px;border:1px solid rgba(220,38,38,0.15)">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">第一步 · 产业趋势</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px">封测行业景气但太极受益有限，公告否认HBM</div>
+      <div style="font-size:32px;font-weight:900;color:var(--danger)">4/10</div>
+    </div>
+    <div style="text-align:center;background:rgba(255,255,255,0.7);border-radius:8px;padding:14px;border:1px solid rgba(220,38,38,0.15)">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">第二步 · 公司壁垒</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px">合同壁垒而非技术壁垒，财务质量恶化</div>
+      <div style="font-size:32px;font-weight:900;color:var(--danger)">3/10</div>
+    </div>
+    <div style="text-align:center;background:rgba(255,255,255,0.7);border-radius:8px;padding:14px;border:1px solid rgba(220,38,38,0.15)">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">第三步 · 估值操作</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px">146倍PE极端高估，题材炒作特征明显</div>
+      <div style="font-size:32px;font-weight:900;color:var(--danger)">1/10</div>
+    </div>
+  </div>
+
+  <div class="final-verdict">
+    <b>一句话投资逻辑：</b>太极实业的真正价值是十一科技（半导体工程龙头+430亿订单）和海太半导体（SK海力士十年长约），但当前146倍PE的定价假设的是"HBM成长股"，与净利率1.81%的现实严重矛盾。
+  </div>
+
+  <h4 style="color:var(--danger);font-size:13px;margin-top:12px;margin-bottom:8px">核心风险与证伪信号</h4>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div style="font-size:11px;color:var(--text);background:rgba(255,255,255,0.6);border-radius:6px;padding:8px;border-left:3px solid var(--danger)">
+      <b>1.</b> 公司已公告否认HBM——最大"卖点"被证伪
+    </div>
+    <div style="font-size:11px;color:var(--text);background:rgba(255,255,255,0.6);border-radius:6px;padding:8px;border-left:3px solid var(--danger)">
+      <b>2.</b> 市场回归理性后146倍PE估值崩塌
+    </div>
+    <div style="font-size:11px;color:var(--text);background:rgba(255,255,255,0.6);border-radius:6px;padding:8px;border-left:3px solid var(--danger)">
+      <b>3.</b> 2026年净利润继续下滑
+    </div>
+    <div style="font-size:11px;color:var(--text);background:rgba(255,255,255,0.6);border-radius:6px;padding:8px;border-left:3px solid var(--danger)">
+      <b>4.</b> SK海力士自建封测替代海太
+    </div>
+    <div style="font-size:11px;color:var(--text);background:rgba(255,255,255,0.6);border-radius:6px;padding:8px;border-left:3px solid var(--danger)">
+      <b>5.</b> 工程订单萎缩
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:16px;padding:12px;background:rgba(220,38,38,0.1);border-radius:8px">
+    <div style="font-size:14px;font-weight:700;color:var(--danger)">综合评分：8/30（1.6/10）—— 不建议买入</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px">数据来源：广发证券研报、公司公告、Wind、同花顺 | 更新日期：2026-07-01</div>
+  </div>
+</div>
+
+</body>
+</html>

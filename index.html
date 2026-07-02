@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个股分析看板 · 总览</title>
+<style>
+  :root{--bg1:#f7f8fa;--bg2:#ffffff;--bg3:#f0f2f6;--text:#111827;--muted:#6b7280;--accent:#1d4ed8;--accent2:#2563eb;--success:#059669;--warn:#d97706;--danger:#dc2626;--border:#e5e7eb;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;background:var(--bg1);color:var(--text);line-height:1.6}
+  .header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:24px 30px;box-shadow:0 2px 8px rgba(29,78,216,0.15)}
+  .header h1{font-size:22px;margin-bottom:4px}
+  .header p{font-size:13px;opacity:0.85}
+
+  .container{max-width:1200px;margin:0 auto;padding:20px}
+
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:16px}
+
+  .company-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden}
+  .company-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.08);border-color:var(--accent)}
+  .company-card .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .company-card .card-header h3{font-size:16px;color:var(--text);display:flex;align-items:center;gap:8px}
+  .company-card .card-header .stock-code{font-size:12px;color:var(--muted);background:var(--bg3);padding:2px 8px;border-radius:4px}
+
+  .score-badges{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .score-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600}
+  .score-badge.high{background:rgba(5,150,105,0.1);color:var(--success)}
+  .score-badge.mid{background:rgba(217,119,6,0.1);color:var(--warn)}
+  .score-badge.low{background:rgba(220,38,38,0.1);color:var(--danger)}
+
+  .metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .metric{background:var(--bg3);border-radius:8px;padding:8px;text-align:center}
+  .metric .val{font-size:16px;font-weight:700;color:var(--accent)}
+  .metric .val.red{color:var(--danger)}
+  .metric .val.green{color:var(--success)}
+  .metric .label{font-size:10px;color:var(--muted);margin-top:2px}
+
+  .tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .tag{display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px}
+  .tag-blue{background:rgba(29,78,216,0.1);color:var(--accent)}
+  .tag-green{background:rgba(5,150,105,0.1);color:var(--success)}
+  .tag-yellow{background:rgba(217,119,6,0.1);color:var(--warn)}
+  .tag-red{background:rgba(220,38,38,0.1);color:var(--danger)}
+
+  .card-summary{font-size:13px;color:var(--muted);line-height:1.7}
+
+  .overall-score{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;border:3px solid}
+  .overall-score.high{color:var(--success);border-color:var(--success);background:rgba(5,150,105,0.08)}
+  .overall-score.mid{color:var(--warn);border-color:var(--warn);background:rgba(217,119,6,0.08)}
+  .overall-score.low{color:var(--danger);border-color:var(--danger);background:rgba(220,38,38,0.08)}
+
+  .verdict{font-size:12px;padding:8px 12px;border-radius:6px;margin-top:10px;font-weight:500}
+  .verdict.buy{background:rgba(5,150,105,0.08);color:var(--success);border:1px solid rgba(5,150,105,0.2)}
+  .verdict.wait{background:rgba(217,119,6,0.08);color:var(--warn);border:1px solid rgba(217,119,6,0.2)}
+  .verdict.sell{background:rgba(220,38,38,0.08);color:var(--danger);border:1px solid rgba(220,38,38,0.2)}
+
+  /* iframe overlay */
+  .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:999;backdrop-filter:blur(4px)}
+  .overlay.active{display:flex;align-items:flex-start;justify-content:center;padding:20px}
+  .iframe-wrapper{position:relative;width:100%;max-width:1200px;height:calc(100vh - 60px);background:var(--bg2);border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+  .iframe-wrapper iframe{width:100%;height:100%;border:none}
+  .close-btn{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--bg2);border-bottom:1px solid var(--border)}
+  .close-btn .title{font-size:15px;font-weight:600;color:var(--accent)}
+  .close-btn button{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:6px 16px;cursor:pointer;font-size:13px;color:var(--text);transition:all 0.15s}
+  .close-btn button:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+
+  @media(max-width:768px){
+    .cards-grid{grid-template-columns:1fr}
+    .metrics-row{grid-template-columns:repeat(3,1fr)}
+    .container{padding:12px}
+    .header{padding:16px 20px}
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 个股分析看板 · 总览</h1>
+  <p>三步递进框架（产业趋势→公司壁垒→估值操作）| 点击公司卡片查看完整报告</p>
+</div>
+
+<div class="container">
+  <div class="cards-grid">
+
+    <!-- 沪电股份 -->
+    <div class="company-card" onclick="openReport('hudian.html','沪电股份(002463)')">
+      <div class="overall-score high">25</div>
+      <div class="card-header">
+        <h3>🟢 沪电股份 <span class="stock-code">002463.SZ</span></h3>
+      </div>
+      <div class="score-badges">
+        <span class="score-badge high">产业 9/10</span>
+        <span class="score-badge high">壁垒 9/10</span>
+        <span class="score-badge mid">估值 7/10</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-blue">AI服务器PCB龙头</span>
+        <span class="tag tag-green">英伟达核心供应商</span>
+        <span class="tag tag-blue">全球AI PCB市占率~25%</span>
+      </div>
+      <div class="metrics-row">
+        <div class="metric"><div class="val green">145.01</div><div class="label">当前价（元）</div></div>
+        <div class="metric"><div class="val">48.7x</div><div class="label">2026E PE</div></div>
+        <div class="metric"><div class="val green">21.25%</div><div class="label">2025A ROE</div></div>
+      </div>
+      <div class="card-summary">AI服务器PCB全球龙头，英伟达Blackwell/Rubin架构核心PCB供应商。技术壁垒（HDI 10阶）+客户壁垒（认证周期长）双保险。2025年净利38.22亿（+47.8%），业绩持续高增。</div>
+      <div class="verdict buy">💡 建议：合理偏高区间（PEG≈0.95），回调至134元以下可加仓</div>
+    </div>
+
+    <!-- 生益科技 -->
+    <div class="company-card" onclick="openReport('shengyi.html','生益科技(600183)')">
+      <div class="overall-score high">25</div>
+      <div class="card-header">
+        <h3>🟢 生益科技 <span class="stock-code">600183.SH</span></h3>
+      </div>
+      <div class="score-badges">
+        <span class="score-badge high">产业 9/10</span>
+        <span class="score-badge high">壁垒 9/10</span>
+        <span class="score-badge mid">估值 7/10</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-blue">CCL覆铜板全球第二</span>
+        <span class="tag tag-green">大陆唯一M9认证</span>
+        <span class="tag tag-blue">AI订单排至2027年底</span>
+      </div>
+      <div class="metrics-row">
+        <div class="metric"><div class="val">164.80</div><div class="label">当前价（元）</div></div>
+        <div class="metric"><div class="val">29.3x</div><div class="label">2026E PE</div></div>
+        <div class="metric"><div class="val green">21.25%</div><div class="label">2025A ROE</div></div>
+      </div>
+      <div class="card-summary">AI算力浪潮CCL材料升级最大受益者。大陆唯一通过英伟达M9认证，AI服务器CCL订单排至2027年底，泰国工厂30%产能专供英伟达。2025年净利33.34亿（+91.75%），毛利率持续上行（22%→28%）。</div>
+      <div class="verdict buy">💡 建议：合理偏高（2026E PE 29.3x/PEG 0.28），回调至140元以下加仓</div>
+    </div>
+
+    <!-- 江化微 -->
+    <div class="company-card" onclick="openReport('jianghuawei.html','江化微(603078)')">
+      <div class="overall-score mid">18</div>
+      <div class="card-header">
+        <h3>🟡 江化微 <span class="stock-code">603078.SH</span></h3>
+      </div>
+      <div class="score-badges">
+        <span class="score-badge high">产业 8/10</span>
+        <span class="score-badge mid">壁垒 7/10</span>
+        <span class="score-badge low">估值 3/10</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-blue">湿电子化学品龙头</span>
+        <span class="tag tag-green">G5级12寸产线导入</span>
+        <span class="tag tag-yellow">上海国资入主</span>
+      </div>
+      <div class="metrics-row">
+        <div class="metric"><div class="val red">52.66</div><div class="label">当前价（元）</div></div>
+        <div class="metric"><div class="val red">133x</div><div class="label">2026E PE</div></div>
+        <div class="metric"><div class="val">5.44%</div><div class="label">2025A ROE</div></div>
+      </div>
+      <div class="card-summary">国产替代逻辑真实——G5级产品已导入华虹/积塔等12寸产线，半导体收入占比58%且持续提升。上海国资入主（上海华谊）有望原料协同。但173倍PE严重透支增长，一个月涨幅超50%。</div>
+      <div class="verdict wait">⚠️ 建议：逻辑真实但估值过高，等待回调至30元以下再考虑</div>
+    </div>
+
+    <!-- 太极实业 -->
+    <div class="company-card" onclick="openReport('taiji.html','太极实业(600667)')">
+      <div class="overall-score low">8</div>
+      <div class="card-header">
+        <h3>🔴 太极实业 <span class="stock-code">600667.SH</span></h3>
+      </div>
+      <div class="score-badges">
+        <span class="score-badge mid">产业 4/10</span>
+        <span class="score-badge mid">壁垒 3/10</span>
+        <span class="score-badge low">估值 1/10</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-red">题材与基本面错配</span>
+        <span class="tag tag-yellow">公司公告否认HBM</span>
+        <span class="tag tag-blue">十一科技430亿订单</span>
+      </div>
+      <div class="metrics-row">
+        <div class="metric"><div class="val red">32.10</div><div class="label">当前价（元）</div></div>
+        <div class="metric"><div class="val red">145x</div><div class="label">2026E PE</div></div>
+        <div class="metric"><div class="val red">5.22%</div><div class="label">2025A ROE</div></div>
+      </div>
+      <div class="card-summary">76%营收来自低毛利工程总包（毛利率1.96%），封测仅9%且为SK海力士固定收益模式。市场以146倍PE当HBM概念炒作，但公司公告明确否认涉及HBM。2025年营收-12.77%、净利-31.84%，业绩持续恶化。</div>
+      <div class="verdict sell">🚫 建议：高风险投机标的，题材与基本面严重错配，不建议追高</div>
+    </div>
+
+    <!-- 产业地图 -->
+    <div class="company-card" onclick="openReport('ai-rack-supply-chain.html','AI服务器供应链产业地图')" style="border-left:4px solid var(--accent)">
+      <div class="card-header">
+        <h3>🗺️ AI服务器供应链 · 产业地图</h3>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-blue">产业链全景</span>
+        <span class="tag tag-blue">国产替代进度表</span>
+        <span class="tag tag-blue">堵点评级</span>
+      </div>
+      <div class="card-summary">AI服务器完整产业链地图，包含BOM层级拆解、全球/国内玩家图谱、国产替代进度、A股映射、堵点评级和风险提示。</div>
+    </div>
+
+    <!-- 制造业通用模板 -->
+    <div class="company-card" onclick="openReport('制造业通用分析模板.html','制造业通用分析模板')" style="border-left:4px solid var(--warn)">
+      <div class="card-header">
+        <h3>📐 制造业通用分析模板</h3>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-yellow">方法论</span>
+        <span class="tag tag-yellow">17个模块</span>
+        <span class="tag tag-yellow">三步递进框架</span>
+      </div>
+      <div class="card-summary">制造业个股分析通用模板，每个模块自带分析方法论（分析要点、数据来源、深度标准、结论提示）。适用于电子、半导体、机械设备、汽车零部件等制造业。</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- iframe overlay -->
+<div class="overlay" id="overlay">
+  <div class="iframe-wrapper">
+    <div class="close-btn">
+      <span class="title" id="iframeTitle"></span>
+      <div style="display:flex;gap:8px">
+        <button onclick="prevCompany()" id="prevBtn">← 上一个</button>
+        <button onclick="closeReport()">✕ 关闭</button>
+        <button onclick="nextCompany()" id="nextBtn">下一个 →</button>
+      </div>
+    </div>
+    <iframe id="reportFrame" src=""></iframe>
+  </div>
+</div>
+
+<script>
+const reports = [
+  {name:'hudian.html', title:'沪电股份(002463)'},
+  {name:'shengyi.html', title:'生益科技(600183)'},
+  {name:'jianghuawei.html', title:'江化微(603078)'},
+  {name:'taiji.html', title:'太极实业(600667)'},
+  {name:'ai-rack-supply-chain.html', title:'AI服务器供应链产业地图'},
+  {name:'制造业通用分析模板.html', title:'制造业通用分析模板'}
+];
+let currentIdx = -1;
+
+function openReport(file, title) {
+  currentIdx = reports.findIndex(r => r.name === file);
+  document.getElementById('iframeTitle').textContent = title;
+  document.getElementById('reportFrame').src = file;
+  document.getElementById('overlay').classList.add('active');
+  document.getElementById('prevBtn').style.display = currentIdx <= 0 ? 'none' : '';
+  document.getElementById('nextBtn').style.display = currentIdx >= reports.length - 1 ? 'none' : '';
+}
+
+function closeReport() {
+  document.getElementById('overlay').classList.remove('active');
+  document.getElementById('reportFrame').src = '';
+  currentIdx = -1;
+}
+
+function prevCompany() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    openReport(reports[currentIdx].name, reports[currentIdx].title);
+  }
+}
+
+function nextCompany() {
+  if (currentIdx < reports.length - 1) {
+    currentIdx++;
+    openReport(reports[currentIdx].name, reports[currentIdx].title);
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeReport();
+  if (e.key === 'ArrowLeft') prevCompany();
+  if (e.key === 'ArrowRight') nextCompany();
+});
+
+document.getElementById('overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('overlay')) closeReport();
+});
+</script>
+
+</body>
+</html>
